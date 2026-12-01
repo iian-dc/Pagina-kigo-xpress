@@ -1,170 +1,116 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Únete a Nuestro Equipo - Kigo Xpress</title>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kigo Xpress - Únete a Nuestro Equipo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,Arial,sans-serif;background:#0A0A0A;color:#fff}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:#0A0A0A;color:#fff}
 .page{max-width:1100px;margin:0 auto;background:#0A0A0A}
-/* HEADER - COMO EN TU IMAGEN */
-.header{padding:16px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1f1f1f}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{width:42px;height:42px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.logo-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
-.logo b{font-size:22px;letter-spacing:-.5px;line-height:1}
-.logo b i{color:#E30613;font-style:normal}
-.logo small{display:block;font-size:9px;letter-spacing:3.5px;color:#aaa;font-weight:800;margin-top:2px}
-.header-right{text-align:right}
-.header-right b{font-size:12px;font-weight:900;letter-spacing:.3px}
-.header-right span{display:block;font-size:10px;color:#aaa;margin-top:2px}
-/* HERO */
+.header{padding:10px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1f1f1f;position:sticky;top:0;background:#0A0A0A;z-index:50}
+.header-left{height:54px;display:flex;align-items:center}.header-left img{height:54px;width:auto;object-fit:contain}
+.header-left .ph{font-size:11px;color:#777;border:1px dashed #333;padding:10px 14px;border-radius:10px}
+.nav-pc{display:flex;align-items:center;gap:6px}
+.nav-pc a{display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}
+.nav-pc a svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.nav-pc a.activo{background:#E30613}.nav-pc a:hover{background:#1f1f1f}.nav-pc a.activo:hover{background:#E30613}
+.btn-menu{display:none;width:42px;height:42px;background:#111;border:1px solid #222;border-radius:10px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.btn-menu span{display:block;width:20px;height:2px;background:#fff;border-radius:2px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:90}
+.drawer{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#0A0A0A;border-right:1px solid #222;z-index:100;transition:left .3s;padding:18px;display:flex;flex-direction:column}
+.drawer.open{left:0}.overlay.show{display:block}
+.drawer-top{display:flex;justify-content:space-between;align-items:center}
+.drawer-top img{height:46px}.btn-cerrar{background:#1a1a1a;border:1px solid #333;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.drawer-nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;color:#fff;text-decoration:none;font-size:15px;font-weight:800}
+.drawer-nav a svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+.drawer-nav a.activo{background:#E30613}
+.drawer-foot{border-top:1px solid #222;padding-top:14px;font-size:11px;color:#777;text-align:center}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center}
-.hero-left{padding:36px 28px 28px}
-.hero-left h1{font-size:48px;line-height:.95;font-weight:900;letter-spacing:-1.5px}
-.hero-left h1 em{color:#E30613;font-style:normal}
-.hero-left h2{font-size:28px;line-height:1;font-weight:900;color:#E30613;letter-spacing:-.5px;margin-top:10px}
-.hero-left p{font-size:13.5px;line-height:1.55;color:#CFCFCF;font-weight:500;margin-top:14px;max-width:430px}
-.hero-left p b{color:#fff}
+.hero-left{padding:36px 28px 28px}.hero-left h1{font-size:48px;line-height:.95;font-weight:900;letter-spacing:-1.5px}.hero-left h1 em{color:#E30613;font-style:normal}
+.hero-left h2{font-size:28px;line-height:1;font-weight:900;color:#E30613;margin-top:10px}
+.hero-left p{font-size:13.5px;line-height:1.55;color:#CFCFCF;margin-top:14px;max-width:430px}.hero-left p b{color:#fff}
 .hero-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .btn-red{background:#E30613;color:#fff;border:none;padding:14px 22px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .btn-red svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
 .btn-outline{background:transparent;color:#fff;border:1.5px solid #fff;padding:13px 22px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer}
-.hero-stats{display:flex;gap:22px;margin-top:24px}
-.hero-stats div b{font-size:18px;display:block}
-.hero-stats div span{font-size:11px;color:#aaa}
-.hero-img{height:100%;min-height:420px;overflow:hidden;position:relative;background:#111}
-.hero-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:420px}
-/* POR QUE UNIRTE */
-.section{padding:26px}
-.section h3{font-size:20px;font-weight:900;letter-spacing:-.5px}
-.section h3 span{color:#E30613}
-.section > p{font-size:12.5px;color:#aaa;margin-top:6px}
+.hero-stats{display:flex;gap:22px;margin-top:24px}.hero-stats div b{font-size:18px;display:block}.hero-stats div span{font-size:11px;color:#aaa}
+.hero-img{min-height:420px;overflow:hidden;background:#111}.hero-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:420px}
+.section{padding:26px}.section h3{font-size:20px;font-weight:900}.section h3 span{color:#E30613}.section>p{font-size:12.5px;color:#aaa;margin-top:6px}
 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
 .card{background:#141414;border:1px solid #222;border-radius:16px;padding:18px}
 .card .icon{width:42px;height:42px;border-radius:12px;background:#2A0A0A;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .card .icon svg{width:22px;height:22px;stroke:#E30613;fill:none;stroke-width:2}
-.card h4{font-size:14px;font-weight:900;margin-bottom:6px}
-.card p{font-size:12px;line-height:1.5;color:#aaa;font-weight:500}
-/* SPLIT */
+.card h4{font-size:14px;font-weight:900;margin-bottom:6px}.card p{font-size:12px;line-height:1.5;color:#aaa}
 .split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:0 26px 26px}
-.box{background:#141414;border:1px solid #222;border-radius:16px;padding:20px}
-.box h4{font-size:16px;font-weight:900;margin-bottom:14px}
-.box h4 span{color:#E30613}
-.req{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #222;font-size:13px;line-height:1.4;color:#ddd;font-weight:500}
-.req:last-child{border:none}
-.check{width:22px;min-width:22px;height:22px;background:#E30613;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.check svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.5}
+.box{background:#141414;border:1px solid #222;border-radius:16px;padding:20px}.box h4{font-size:16px;font-weight:900;margin-bottom:14px}.box h4 span{color:#E30613}
+.req{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #222;font-size:13px;line-height:1.4;color:#ddd}.req:last-child{border:none}
+.check{width:22px;min-width:22px;height:22px;background:#E30613;border-radius:50%;display:flex;align-items:center;justify-content:center}.check svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3.5}
 .box-dark{background:#fff;color:#111;border-radius:16px;padding:22px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.box-dark h4{font-size:20px;line-height:1.1;font-weight:900}
-.box-dark h4 span{color:#E30613}
-.box-dark p{font-size:12.5px;color:#666;line-height:1.5;margin:10px 0 16px}
+.box-dark h4{font-size:20px;line-height:1.1;font-weight:900}.box-dark h4 span{color:#E30613}.box-dark p{font-size:12.5px;color:#666;line-height:1.5;margin:10px 0 16px}
 .btn-red-full{width:100%;background:#E30613;color:#fff;border:none;padding:14px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-red-full svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
-.mini{font-size:11px;color:#888;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
-.mini svg{width:14px;height:14px;stroke:#E30613;fill:none;stroke-width:2}
-/* FOOTER CTA */
+.mini{font-size:11px;color:#888;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}.mini svg{width:14px;height:14px;stroke:#E30613;fill:none;stroke-width:2}
 .footer{background:#E30613;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.footer b{font-size:18px;font-weight:900;line-height:1.1}
-.footer span{font-size:12px;opacity:.9;display:block;margin-top:3px}
+.footer b{font-size:18px;font-weight:900}.footer span{font-size:12px;opacity:.9;display:block;margin-top:3px}
 .btn-white{background:#fff;color:#111;border:none;padding:13px 22px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
 .legal{text-align:center;padding:14px;font-size:11px;color:#666}
-@media(max-width:780px){
-  .header{padding:14px 16px}
-  .header-right{display:none}
-  .hero{grid-template-columns:1fr}
-  .hero-left{padding:22px 18px 10px}
-  .hero-left h1{font-size:38px}
-  .hero-left h2{font-size:23px}
-  .hero-img{min-height:300px}
-  .hero-img img{min-height:300px}
-  .section{padding:18px}
-  .cards{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr;padding:0 18px 18px}
-  .footer{padding:18px;justify-content:center;text-align:center}
-  .footer .btn-white{width:100%}
-}
-</style>
-</head>
+@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:300px}.hero-img img{min-height:300px}.section{padding:18px}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr;padding:0 18px 18px}.footer{padding:18px;justify-content:center;text-align:center}.footer .btn-white{width:100%}}
+</style></head>
 <body>
 <div class="page">
-
-  <div class="header">
-    <div class="logo">
-      <div class="logo-icon"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M5.5 17.5L9 9h5l2.5 4H19M9 9L12 4h2.5L17 9"/></svg></div>
-      <div><b>Kigo <i>Xpress</i></b><small>DELIVERY DOLORES HIDALGO</small></div>
-    </div>
-    <div class="header-right"><b>Únete a nuestro equipo</b><span>Trabaja con nosotros</span></div>
-  </div>
-
-  <div class="hero">
-    <div class="hero-left">
-      <h1>¿Buscas<br><em>Trabajo?</em></h1>
-      <h2>REPARTE CON NOSOTROS</h2>
-      <p><b>Gana dinero con cada entrega.</b> Tu moto, tu horario, tus reglas. Únete al equipo que está moviendo a Dolores Hidalgo.</p>
-      <div class="hero-btns">
-        <button class="btn-red" onclick="location.href='https://wa.me/524181234567?text=Quiero%20trabajar%20en%20Kigo%20Xpress'"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 3 3.5 6 6.5 6.5l1-1.5 2 .8c-.2 1.2-1 2-2.2 2C10 17 7 14 6.8 8.2c0-1.2.8-2 2-2.2l.8 2z"/></svg> Quiero trabajar en Kigo</button>
-        <button class="btn-outline" onclick="document.getElementById('vacantes').scrollIntoView({behavior:'smooth'})">Ver vacantes</button>
-      </div>
-      <div class="hero-stats">
-        <div><b>$2,500+</b><span>/ semana</span></div>
-        <div><b>24/7</b><span>soporte</span></div>
-        <div><b>100%</b><span>flexible</span></div>
-      </div>
-    </div>
-    <div class="hero-img">
-      <!-- AQUI VA TU IMAGEN DEL REPARTIDOR - CAMBIA EL LINK DE ABAJO POR TU FOTO -->
-      <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80" alt="Repartidor Kigo Xpress">
-    </div>
-  </div>
-
-  <div class="section" id="vacantes">
-    <h3>¿Por qué unirte a <span>Kigo Xpress?</span></h3>
-    <p>Todo lo que necesitas para ganar bien y trabajar a tu ritmo.</p>
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h4>Dinero en tu bolsillo</h4>
-        <p>Gana por cada entrega que haces. Sin esperas largas, pagos claros y directos. Mientras más repartes, más ganas.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h4>Libertad total</h4>
-        <p>Tú decides cuándo trabajar. Mañana, tarde o noche. Conéctate cuando quieras y desconéctate cuando quieras.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h4>Sin jefes, sin estrés</h4>
-        <p>Eres tu propio jefe. Sin horarios fijos, sin oficinas, sin presiones. Solo tú, tu moto y la calle.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="split">
-    <div class="box">
-      <h4>Requisitos para <span>unirte</span></h4>
-      <div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Ser mayor de edad y tener identificación oficial</div>
-      <div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Moto o bicicleta en buen estado</div>
-      <div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Licencia de conducir vigente</div>
-      <div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Tener celular con datos e internet</div>
-      <div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Conocer las calles de la zona</div>
-    </div>
-    <div class="box-dark">
-      <h4>El mejor equipo <span>te espera</span></h4>
-      <p>Forma parte de la familia Kigo Xpress. Te apoyamos desde el primer día para que empieces a ganar.</p>
-      <button class="btn-red-full" onclick="location.href='https://wa.me/524181234567?text=Quiero%20postularme%20en%20Kigo%20Xpress'">Postularme ahora <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-      <div class="mini"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Sin experiencia previa necesaria - Te capacitamos</div>
-      <div class="mini"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Respuesta en menos de 24 horas</div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <div><b>¿Listo para empezar?</b><span>Inicia tu registro hoy mismo</span></div>
-    <button class="btn-white" onclick="location.href='https://wa.me/524181234567?text=Quiero%20registrarme%20en%20Kigo%20Xpress'">Registrarme ahora</button>
-  </div>
-  <div class="legal">Kigo Xpress • Dolores Hidalgo, Gto.</div>
-
+<div class="header">
+<button class="btn-menu" onclick="abrirMenu()"><span></span><span></span><span></span></button>
+<div class="header-left"><img src="panel-izquierdo.png" alt="Kigo Xpress" onerror="this.style.display='none';document.getElementById('ph').style.display='block'"><div id="ph" class="ph" style="display:none">Aqui va tu imagen<br>panel-izquierdo.png</div></div>
+<nav class="nav-pc">
+<a href="#" class="activo"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/></svg>Inicio</a>
+<a href="#nosotros"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2M16 3a4 4 0 0 1 0 7M17 14a4 4 0 0 1 3 4v3"/></svg>Nosotros</a>
+<a href="#servicios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Servicio</a>
+<a href="#trabaja"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Trabaja con Nosotros</a>
+<a href="#contacto"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>Contacto</a>
+</nav>
 </div>
-</body>
-</html>
+<div id="overlay" class="overlay" onclick="cerrarMenu()"></div>
+<div id="drawer" class="drawer">
+<div class="drawer-top"><img src="panel-izquierdo.png" alt="Kigo" onerror="this.style.display='none'"><button class="btn-cerrar" onclick="cerrarMenu()">X</button></div>
+<nav class="drawer-nav">
+<a href="#" class="activo"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/></svg>Inicio</a>
+<a href="#nosotros"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2"/></svg>Nosotros</a>
+<a href="#servicios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Servicio</a>
+<a href="#trabaja"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Trabaja con Nosotros</a>
+<a href="#contacto"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>Contacto</a>
+</nav>
+<div class="drawer-foot">Kigo Xpress - Dolores Hidalgo</div>
+</div>
+<div class="hero">
+<div class="hero-left">
+<h1>¿Buscas<br><em>Trabajo?</em></h1>
+<h2>REPARTE CON NOSOTROS</h2>
+<p><b>Gana dinero con cada entrega.</b> Tu moto, tu horario, tus reglas. Únete al equipo que está moviendo a Dolores Hidalgo.</p>
+<div class="hero-btns"><button class="btn-red" onclick="location.href='https://wa.me/524181234567?text=Quiero%20trabajar%20en%20Kigo%20Xpress'"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Quiero trabajar en Kigo</button><button class="btn-outline" onclick="document.getElementById('vacantes').scrollIntoView({behavior:'smooth'})">Ver vacantes</button></div>
+<div class="hero-stats"><div><b>$2,500+</b><span>/ semana</span></div><div><b>24/7</b><span>soporte</span></div><div><b>100%</b><span>flexible</span></div></div>
+</div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=80" alt="Repartidor"></div>
+</div>
+<div class="section" id="vacantes"><h3>¿Por qué unirte a <span>Kigo Xpress?</span></h3><p>Todo lo que necesitas para ganar bien y trabajar a tu ritmo.</p>
+<div class="cards">
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h4>Dinero en tu bolsillo</h4><p>Gana por cada entrega que haces. Sin esperas largas, pagos claros y directos. Mientras más repartes, más ganas.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h4>Libertad total</h4><p>Tú decides cuándo trabajar. Mañana, tarde o noche. Conéctate cuando quieras y desconéctate cuando quieras.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Sin jefes, sin estrés</h4><p>Eres tu propio jefe. Sin horarios fijos, sin oficinas, sin presiones. Solo tú, tu moto y la calle.</p></div>
+</div></div>
+<div class="split">
+<div class="box"><h4>Requisitos para <span>unirte</span></h4>
+<div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Ser mayor de edad y tener identificación oficial</div>
+<div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Moto o bicicleta en buen estado</div>
+<div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Licencia de conducir vigente</div>
+<div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Tener celular con datos e internet</div>
+<div class="req"><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>Conocer las calles de la zona</div>
+</div>
+<div class="box-dark"><h4>El mejor equipo <span>te espera</span></h4><p>Forma parte de la familia Kigo Xpress. Te apoyamos desde el primer día para que empieces a ganar.</p><button class="btn-red-full" onclick="location.href='https://wa.me/524181234567?text=Quiero%20postularme'">Postularme ahora <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button><div class="mini"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Sin experiencia previa necesaria - Te capacitamos</div><div class="mini"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Respuesta en menos de 24 horas</div></div>
+</div>
+<div class="footer"><div><b>¿Listo para empezar?</b><span>Inicia tu registro hoy mismo</span></div><button class="btn-white" onclick="location.href='https://wa.me/524181234567?text=Quiero%20registrarme'">Registrarme ahora</button></div>
+<div class="legal">Kigo Xpress • Dolores Hidalgo, Gto.</div>
+</div>
+<script>
+function abrirMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function cerrarMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+</script>
+</body></html>
