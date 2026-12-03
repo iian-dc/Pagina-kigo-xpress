@@ -43,10 +43,13 @@
 .punto.activo{background:#E30613;width:22px;border-radius:999px}
 .section{padding:26px}.section h3{font-size:20px;font-weight:900}.section h3 span{color:#E30613}.section>p{font-size:12.5px;color:#aaa;margin-top:6px}
 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
-.card{background:#141414;border:1px solid #222;border-radius:16px;padding:18px}
-.card .icon{width:42px;height:42px;border-radius:12px;background:#2A0A0A;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.card .icon svg{width:22px;height:22px;stroke:#E30613;fill:none;stroke-width:2}
-.card h4{font-size:14px;font-weight:900;margin-bottom:6px}.card p{font-size:12px;line-height:1.5;color:#aaa}
+.img-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid #222;background:#141414;aspect-ratio:4/5;cursor:pointer}
+.img-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.img-card:hover img{transform:scale(1.05)}
+.img-btn{position:absolute;left:50%;bottom:16px;transform:translate(-50%,15px);background:#E30613;color:#fff;border:none;padding:13px 24px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:2}
+.img-card:hover .img-btn,.img-card:focus-within .img-btn,.img-card:active .img-btn{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.img-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 45%);opacity:0;transition:opacity .3s ease}
+.img-card:hover::after{opacity:1}
 .split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:0 26px 26px}
 .box{background:#141414;border:1px solid #222;border-radius:16px;padding:20px}.box h4{font-size:16px;font-weight:900;margin-bottom:14px}.box h4 span{color:#E30613}
 .req{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #222;font-size:13px;line-height:1.4;color:#ddd}.req:last-child{border:none}
@@ -110,9 +113,9 @@
 </div>
 <div class="section" id="vacantes"><h3>¿Por qué unirte a <span>Kigo Xpress?</span></h3><p>En Kigo xpress no solo repartes pedidos, formas parte de una empresa de logística en crecimiento que mueve a Dolores Hidalgo.Aquí tienes ingresos claros desde tu primera semana, horarios flexibles que se adaptan a tu vida, rutas organizadas y un equipo que te respalda en todo momento. Tú pones tu esfuerzo, nosotros ponemos la estructura, la tecnología y las oportunidades para que crezcas.</p>
 <div class="cards">
-<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h4>Dinero en tu bolsillo</h4><p>Gana por cada entrega que haces. Sin esperas largas, pagos claros y directos. Mientras más repartes, más ganas.</p></div>
-<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h4>Libertad total</h4><p>Tú decides cuándo trabajar. Mañana, tarde o noche. Conéctate cuando quieras y desconéctate cuando quieras.</p></div>
-<div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Sin jefes, sin estrés</h4><p>Eres tu propio jefe. Sin horarios fijos, sin oficinas, sin presiones. Solo tú, tu moto y la calle.</p></div>
+<div class="img-card"><img src="clientes.png" alt="Clientes"><button class="img-btn" type="button">Clientes</button></div>
+<div class="img-card"><img src="automandados.png" alt="Automandados"><button class="img-btn" type="button">Automandados</button></div>
+<div class="img-card"><img src="moto-transporte.png" alt="Moto Transporte"><button class="img-btn" type="button">Moto Transporte</button></div>
 </div></div>
 <div class="split">
 <div class="box"><h4>Requisitos para <span>unirte</span></h4>
