@@ -33,7 +33,14 @@
 .btn-red svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
 .btn-outline{background:transparent;color:#fff;border:1.5px solid #fff;padding:13px 22px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer}
 .hero-stats{display:flex;gap:22px;margin-top:24px}.hero-stats div b{font-size:18px;display:block}.hero-stats div span{font-size:11px;color:#aaa}
-.hero-img{min-height:340px;overflow:hidden;background:#0A0A0A;display:flex;align-items:center;justify-content:center;padding:16px}.hero-img img{width:auto;height:auto;max-width:100%;max-height:320px;object-fit:contain;display:block}
+.hero-img{min-height:340px;overflow:hidden;background:#0A0A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.carrusel{width:100%;overflow:hidden}
+.slides{display:flex;transition:transform .6s ease}
+.slide{min-width:100%;display:flex;align-items:center;justify-content:center}
+.slide img{width:auto;height:auto;max-width:100%;max-height:320px;object-fit:contain;display:block}
+.puntos{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.punto{width:9px;height:9px;border-radius:50%;background:#444;border:none;cursor:pointer;padding:0}
+.punto.activo{background:#E30613;width:22px;border-radius:999px}
 .section{padding:26px}.section h3{font-size:20px;font-weight:900}.section h3 span{color:#E30613}.section>p{font-size:12.5px;color:#aaa;margin-top:6px}
 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
 .card{background:#141414;border:1px solid #222;border-radius:16px;padding:18px}
@@ -53,7 +60,7 @@
 .footer b{font-size:18px;font-weight:900}.footer span{font-size:12px;opacity:.9;display:block;margin-top:3px}
 .btn-white{background:#fff;color:#111;border:none;padding:13px 22px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
 .legal{text-align:center;padding:14px;font-size:11px;color:#666}
-@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.hero-img img{max-height:240px}.section{padding:18px}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr;padding:0 18px 18px}.footer{padding:18px;justify-content:center;text-align:center}.footer .btn-white{width:100%}}
+@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.slide img{max-height:240px}.section{padding:18px}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr;padding:0 18px 18px}.footer{padding:18px;justify-content:center;text-align:center}.footer .btn-white{width:100%}}
 </style></head>
 <body>
 <div class="page">
@@ -87,7 +94,20 @@
 <div class="hero-btns"><button class="btn-red" onclick="location.href='https://wa.me/524181234567?text=Quiero%20trabajar%20en%20Kigo%20Xpress'"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Quiero trabajar en Kigo</button><button class="btn-outline" onclick="document.getElementById('vacantes').scrollIntoView({behavior:'smooth'})">Ver vacantes</button></div>
 <div class="hero-stats"><div><b>$2,500+</b><span>/ semana</span></div><div><b>24/7</b><span>soporte</span></div><div><b>100%</b><span>flexible</span></div></div>
 </div>
-<div class="hero-img"><img src="logo-03.png" alt="Equipo Rigo Xpress"></div>
+<div class="hero-img">
+<div class="carrusel">
+<div class="slides" id="slides">
+<div class="slide"><img src="logo-01.png" alt="Equipo Rigo Xpress 1"></div>
+<div class="slide"><img src="logo-02.png" alt="Equipo Rigo Xpress 2"></div>
+<div class="slide"><img src="logo-03.png" alt="Equipo Rigo Xpress 3"></div>
+</div>
+</div>
+<div class="puntos" id="puntos">
+<button class="punto activo" onclick="irA(0)"></button>
+<button class="punto" onclick="irA(1)"></button>
+<button class="punto" onclick="irA(2)"></button>
+</div>
+</div>
 </div>
 <div class="section" id="vacantes"><h3>¿Por qué unirte a <span>Kigo Xpress?</span></h3><p>Todo lo que necesitas para ganar bien y trabajar a tu ritmo.</p>
 <div class="cards">
@@ -111,5 +131,11 @@
 <script>
 function abrirMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function cerrarMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+let actual=0;let total=3;let timer;
+function mostrar(n){actual=n;document.getElementById('slides').style.transform='translateX(-'+(actual*100)+'%)';let ps=document.querySelectorAll('.punto');ps.forEach((p,i)=>{p.classList.toggle('activo',i===actual)})}
+function irA(n){mostrar(n);reiniciar()}
+function siguiente(){mostrar((actual+1)%total)}
+function reiniciar(){clearInterval(timer);timer=setInterval(siguiente,4000)}
+reiniciar();
 </script>
 </body></html>
