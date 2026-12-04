@@ -38,6 +38,7 @@
 .card{background:#141414;border:1px solid #222;border-radius:16px;padding:18px}
 .card b{font-size:15px;display:block}.card p{font-size:12.5px;line-height:1.6;color:#CFCFCF;margin-top:8px}
 .card .ico{width:48px;height:48px;background:#E30613;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:22px}
+.card .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2}
 .historia{padding:32px 26px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;border-top:1px solid #222}
 .historia h3{font-size:24px;font-weight:900;line-height:1.1}.historia h3 span{color:#E30613}
 .historia .linea{width:110px;height:3px;background:#E30613;margin:14px 0}
@@ -108,16 +109,16 @@
 <p><b>Kigo Xpress</b> nació en <b>Dolores Hidalgo, Gto.</b> cuando vimos que muchos negocios necesitaban entregar rápido, seguro y con buena actitud, pero no tenían quién lo hiciera por ellos.</p>
 <p>Empezamos con pocas motos y muchas ganas. Hoy somos un equipo organizado, con rutas claras, tecnología y repartidores que conocen cada colonia, cada calle y cada cliente.</p>
 <p>Desde entonces, nuestra meta no ha cambiado: <b>que tu pedido llegue rápido, completo y con una sonrisa.</b></p>
-<div class="stats"><div><b>+9,000</b><span>Pedidos entregados</span></div><div><b>+50</b><span>Negocios aliados</span></div><div><b>100%</b><span>Dolores Hidalgo</span></div></div>
+<div class="stats"><div><b id="contador-pedidos">+9,000</b><span>Pedidos entregados</span></div><div><b>+50</b><span>Negocios aliados</span></div><div><b>100%</b><span>Dolores Hidalgo</span></div></div>
 </div>
 <div class="historia-img"><img src="logo-buscados-01.png" alt="Repartidor Kigo Xpress"></div>
 </div>
 
 <div class="section"><h3>¿Qué <span>hacemos?</span></h3><p>Todo lo que tu negocio y tu casa necesitan, sin que tú tengas que salir.</p>
 <div class="cards">
-<div class="card"><div class="ico">🍔</div><b>Entrega de comida y pedidos</b><p>Llevamos tu comida, tu mandado y tus pedidos de negocios locales hasta tu puerta, caliente y a tiempo.</p></div>
-<div class="card"><div class="ico">🛵</div><b>Mandados y diligencias</b><p>Pagos, trámites, compras, documentos y paquetes. Tú nos dices qué necesitas y nosotros lo resolvemos.</p></div>
-<div class="card"><div class="ico">🚗</div><b>Moto Transporte</b><p>Transporte rápido y seguro dentro de Dolores Hidalgo, para ti y para tu negocio.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 17h16M6 17a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2M8 15V9a4 4 0 0 1 8 0v6M12 9V7M7 21h10"/></svg></div><b>Entrega de comida y pedidos</b><p>Llevamos tu comida, tu mandado y tus pedidos de negocios locales hasta tu puerta, caliente y a tiempo.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M5.5 17.5L9 12h6l3.5 5.5M9 12L7 7h4l1 3M12 10l2-4h3"/></svg></div><b>Mandados y diligencias</b><p>Pagos, trámites, compras, documentos y paquetes. Tú nos dices qué necesitas y nosotros lo resolvemos.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 17v2M19 17v2M3 17h18M5 17l1.5-6A2 2 0 0 1 8.5 9h7a2 2 0 0 1 2 2L19 17M8 12h.01M16 12h.01M7 9l1-3h8l1 3"/></svg></div><b>Moto Transporte</b><p>Transporte rápido y seguro dentro de Dolores Hidalgo, para ti y para tu negocio.</p></div>
 </div></div>
 
 <div class="section" style="border-top:1px solid #222"><h3>¿A qué nos <span>dedicamos?</span></h3><p>Nos dedicamos a conectar a las personas con lo que necesitan.</p>
@@ -150,5 +151,11 @@
 <script>
 function abrirMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function cerrarMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+// Contador de pedidos: siempre inicia en 9,000 y sigue sumando
+let pedidos=9000;
+let elPedidos=document.getElementById('contador-pedidos');
+function actualizarPedidos(){elPedidos.textContent='+'+pedidos.toLocaleString('es-MX')}
+actualizarPedidos();
+setInterval(function(){pedidos+=Math.floor(Math.random()*2)+1;actualizarPedidos()},2500);
 </script>
 </body></html>
