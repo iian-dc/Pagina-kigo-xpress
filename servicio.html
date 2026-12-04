@@ -35,9 +35,9 @@
 .hero-img img{width:100%;max-height:320px;object-fit:cover;border-radius:16px;border:1px solid #222;display:block}
 .section{padding:26px}.section h3{font-size:20px;font-weight:900}.section h3 span{color:#E30613}.section>p{font-size:12.5px;color:#aaa;margin-top:6px}
 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
-.img-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid #222;background:#141414;aspect-ratio:4/5;cursor:pointer}
-.img-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
-.img-card:hover img{transform:scale(1.05)}
+.img-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid #222;background:#141414;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.img-card img{width:100%;height:auto;object-fit:contain;display:block;transition:transform .4s ease}
+.img-card:hover img{transform:scale(1.02)}
 .img-btn{position:absolute;left:50%;bottom:16px;transform:translate(-50%,15px);background:#E30613;color:#fff;border:none;padding:13px 24px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;box-shadow:0 8px 20px rgba(0,0,0,.5);z-index:2}
 .img-card:hover .img-btn,.img-card:focus-within .img-btn,.img-card:active .img-btn{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .img-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 45%);opacity:0;transition:opacity .3s ease}
