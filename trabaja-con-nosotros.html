@@ -41,14 +41,16 @@
 .lista{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
 .lista li{background:#141414;border:1px solid #222;border-radius:12px;padding:13px 14px;font-size:13px;line-height:1.5}
 .lista li b{color:#fff}.lista li span{color:#E30613;font-weight:900;margin-right:6px}
-.vacantes-scroll{max-height:520px;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:14px}
+.vacantes-scroll{height:520px;max-height:520px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 .vacantes-scroll::-webkit-scrollbar{width:6px}.vacantes-scroll::-webkit-scrollbar-thumb{background:#E30613;border-radius:999px}.vacantes-scroll::-webkit-scrollbar-track{background:#222;border-radius:999px}
-.vacante{background:#141414;border:1px solid #222;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:38% 62%;margin-bottom:0}
+.vacante{background:#141414;border:1px solid #222;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:38% 62%;margin-bottom:0;flex-shrink:0}
 .vacante-img{position:relative;min-height:100%}
 .vacante-img img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
 .vacante .tag-verde{position:absolute;top:10px;left:10px;background:#25D366;color:#fff;font-size:10px;font-weight:900;padding:7px 10px;border-radius:999px;display:flex;align-items:center;gap:5px;z-index:2}
 .vacante .tag-verde i{width:7px;height:7px;background:#fff;border-radius:50%;display:block}
 .vacante-info{padding:16px}
+.vacante-fecha{font-size:11px;color:#aaa;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.vacante-fecha svg{width:14px;height:14px;stroke:#aaa;fill:none;stroke-width:2;flex-shrink:0}
 .vacante-info h4{font-size:15px;display:flex;align-items:center;gap:8px}
 .vacante-info h4 svg{width:20px;height:20px;stroke:#E30613;fill:none;stroke-width:2;flex-shrink:0}
 .vacante p{font-size:12.5px;color:#CFCFCF;line-height:1.55;margin-top:8px}
@@ -73,7 +75,7 @@
 .footer-red .socials a{width:38px;height:38px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
 .footer-red .socials span{width:1px;height:28px;background:#fff;display:block}
 .legal{text-align:center;padding:14px;font-size:11px;color:#666}
-@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.section{padding:18px}.trabajo{grid-template-columns:1fr;padding:22px 18px}.vacante{grid-template-columns:1fr}.vacante-img img{min-height:180px}.vacantes-scroll{max-height:none;overflow:visible}.footer{grid-template-columns:1fr;min-height:0}.footer-logo{text-align:center}.footer-logo .logo-sub{justify-content:center}.footer-slogan{font-size:19px;padding:6px 18px 16px}.footer-red{clip-path:none;padding:18px}}
+@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.section{padding:18px}.trabajo{grid-template-columns:1fr;padding:22px 18px}.vacante{grid-template-columns:1fr}.vacante-img img{min-height:180px}.vacantes-scroll{height:520px;max-height:520px;overflow-y:auto}.footer{grid-template-columns:1fr;min-height:0}.footer-logo{text-align:center}.footer-logo .logo-sub{justify-content:center}.footer-slogan{font-size:19px;padding:6px 18px 16px}.footer-red{clip-path:none;padding:18px}}
 </style></head>
 <body>
 <div class="page">
@@ -139,6 +141,7 @@
 <div class="vacante">
 <div class="vacante-img"><span class="tag-verde"><i></i>VACANTE DISPONIBLE</span><img src="logo-buscados-01.png" alt="Vacante Repartidor en Moto"></div>
 <div class="vacante-info">
+<div class="vacante-fecha"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Publicado: 05 Dic 2026 - La más reciente</div>
 <h4><svg viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 0.1 0M19 17a2 2 0 1 0 0.1 0M7 17h10M7 17l2-7h4l2 7M9 10l3-4h2"/></svg>Repartidor en Moto</h4>
 <p>Entrega de comida, mandados y paquetes en Dolores Hidalgo.</p>
 <ul>
@@ -154,6 +157,7 @@
 <div class="vacante">
 <div class="vacante-img"><span class="tag-verde"><i></i>VACANTE DISPONIBLE</span><img src="logo-buscados-01.png" alt="Vacante Repartidor en Auto"></div>
 <div class="vacante-info">
+<div class="vacante-fecha"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Publicado: 02 Dic 2026</div>
 <h4><svg viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4M5 16h14M7 16a2 2 0 1 0 0.1 0M17 16a2 2 0 1 0 0.1 0"/></svg>Repartidor en Auto</h4>
 <p>Para pedidos grandes, mandados y entregas de negocios.</p>
 <ul>
@@ -169,6 +173,7 @@
 <div class="vacante">
 <div class="vacante-img"><span class="tag-verde"><i></i>VACANTE DISPONIBLE</span><img src="logo-buscados-01.png" alt="Vacante Atención y Pedidos"></div>
 <div class="vacante-info">
+<div class="vacante-fecha"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Publicado: 28 Nov 2026</div>
 <h4><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>Atención y Pedidos</h4>
 <p>Contestar WhatsApp, tomar pedidos y coordinar repartidores.</p>
 <ul>
@@ -182,7 +187,7 @@
 </div>
 
 </div>
-<p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Desliza hacia arriba o abajo para ver todas las vacantes.</p>
+<p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Desliza dentro de este cuadro para ver todas las vacantes, de la más reciente a la más antigua.</p>
 </div>
 </div>
 
