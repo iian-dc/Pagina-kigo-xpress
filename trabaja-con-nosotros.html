@@ -41,19 +41,25 @@
 .lista{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
 .lista li{background:#141414;border:1px solid #222;border-radius:12px;padding:13px 14px;font-size:13px;line-height:1.5}
 .lista li b{color:#fff}.lista li span{color:#E30613;font-weight:900;margin-right:6px}
-.vacante{background:#141414;border:1px solid #222;border-radius:16px;padding:18px;margin-bottom:14px;overflow:hidden}
-.vacante-img{margin:-18px -18px 16px -18px;border-radius:16px 16px 0 0;overflow:hidden}
-.vacante-img img{width:100%;height:220px;object-fit:cover;display:block}
-.vacante .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.vacante h4{font-size:16px}.vacante .tag{background:#E30613;color:#fff;font-size:10px;font-weight:900;padding:6px 10px;border-radius:999px}
-.vacante .tag-verde{background:#25D366;color:#fff;font-size:10px;font-weight:900;padding:6px 10px;border-radius:999px}
+.vacantes-scroll{max-height:520px;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:14px}
+.vacantes-scroll::-webkit-scrollbar{width:6px}.vacantes-scroll::-webkit-scrollbar-thumb{background:#E30613;border-radius:999px}.vacantes-scroll::-webkit-scrollbar-track{background:#222;border-radius:999px}
+.vacante{background:#141414;border:1px solid #222;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:38% 62%;margin-bottom:0}
+.vacante-img{position:relative;min-height:100%}
+.vacante-img img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
+.vacante .tag-verde{position:absolute;top:10px;left:10px;background:#25D366;color:#fff;font-size:10px;font-weight:900;padding:7px 10px;border-radius:999px;display:flex;align-items:center;gap:5px;z-index:2}
+.vacante .tag-verde i{width:7px;height:7px;background:#fff;border-radius:50%;display:block}
+.vacante-info{padding:16px}
+.vacante-info h4{font-size:15px;display:flex;align-items:center;gap:8px}
+.vacante-info h4 svg{width:20px;height:20px;stroke:#E30613;fill:none;stroke-width:2;flex-shrink:0}
 .vacante p{font-size:12.5px;color:#CFCFCF;line-height:1.55;margin-top:8px}
-.vacante ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#CFCFCF}
-.vacante ul li:before{content:"✔ ";color:#E30613;font-weight:900}
-.vacante .pago{background:#0A0A0A;border:1px dashed #E30613;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px}
+.vacante ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#CFCFCF}
+.vacante ul li{display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.vacante ul li svg{width:15px;height:15px;stroke:#E30613;fill:none;stroke-width:2.5;flex-shrink:0;margin-top:2px}
+.vacante .pago{background:#0A0A0A;border:1px dashed #E30613;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.vacante .pago svg{width:18px;height:18px;stroke:#E30613;fill:none;stroke-width:2;flex-shrink:0}
 .vacante .pago b{color:#fff}
-.btns-trabajo{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn-trabajo-rojo{background:#E30613;color:#fff;border:none;padding:14px 24px;font-weight:900;font-size:13px;cursor:pointer;border-radius:999px;width:100%}
+.btns-trabajo{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-trabajo-rojo{background:#E30613;color:#fff;border:none;padding:13px 24px;font-weight:900;font-size:13px;cursor:pointer;border-radius:999px;width:100%}
 .footer{position:relative;background:#000;overflow:hidden;display:grid;grid-template-columns:1.1fr 1.2fr .7fr;align-items:center;min-height:130px;border-top:3px solid #E30613;border-bottom:8px solid #E30613}
 .footer-logo{padding:18px 26px;text-align:left}
 .footer-logo .logo-big{font-family:"Brush Script MT","Segoe Script",cursive;font-size:48px;line-height:.9;color:#fff;letter-spacing:-1px}
@@ -67,7 +73,7 @@
 .footer-red .socials a{width:38px;height:38px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
 .footer-red .socials span{width:1px;height:28px;background:#fff;display:block}
 .legal{text-align:center;padding:14px;font-size:11px;color:#666}
-@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.section{padding:18px}.trabajo{grid-template-columns:1fr;padding:22px 18px}.footer{grid-template-columns:1fr;min-height:0}.footer-logo{text-align:center}.footer-logo .logo-sub{justify-content:center}.footer-slogan{font-size:19px;padding:6px 18px 16px}.footer-red{clip-path:none;padding:18px}}
+@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.section{padding:18px}.trabajo{grid-template-columns:1fr;padding:22px 18px}.vacante{grid-template-columns:1fr}.vacante-img img{min-height:180px}.vacantes-scroll{max-height:none;overflow:visible}.footer{grid-template-columns:1fr;min-height:0}.footer-logo{text-align:center}.footer-logo .logo-sub{justify-content:center}.footer-slogan{font-size:19px;padding:6px 18px 16px}.footer-red{clip-path:none;padding:18px}}
 </style></head>
 <body>
 <div class="page">
@@ -128,18 +134,55 @@
 <h3>VACANTES<br><span>DISPONIBLES</span></h3>
 <div class="linea"></div>
 
+<div class="vacantes-scroll">
+
 <div class="vacante">
-<div class="vacante-img"><img src="logo-buscados-01.png" alt="Vacante Repartidor en Moto"></div>
-<div class="top"><h4>🛵 Repartidor en Moto</h4><span class="tag-verde">● VACANTE DISPONIBLE</span></div>
+<div class="vacante-img"><span class="tag-verde"><i></i>VACANTE DISPONIBLE</span><img src="logo-buscados-01.png" alt="Vacante Repartidor en Moto"></div>
+<div class="vacante-info">
+<h4><svg viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 0.1 0M19 17a2 2 0 1 0 0.1 0M7 17h10M7 17l2-7h4l2 7M9 10l3-4h2"/></svg>Repartidor en Moto</h4>
 <p>Entrega de comida, mandados y paquetes en Dolores Hidalgo.</p>
-<ul><li>Requisitos: Moto propia, licencia, celular con WhatsApp, INE</li><li>Horario: Flexible, tú eliges tu turno</li><li>Experiencia: No necesaria, te capacitamos</li></ul>
-<div class="pago"><b>💰 Salario:</b> Por entrega + propinas. Ganas según lo que trabajes. Pago semanal, claro y sin vueltas.</div>
-<div class="btns-trabajo">
-<button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Repartidor%20en%20Moto'">APLICAR</button>
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Moto propia, licencia, celular con WhatsApp, INE</span></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Horario flexible, tú eliges tu turno</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Experiencia no necesaria, te capacitamos</span></li>
+</ul>
+<div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $2,000</b> + propinas</span></div>
+<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Repartidor%20en%20Moto'">APLICAR</button></div>
 </div>
-<p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Al dar clic te abrimos WhatsApp para que nos digas que quieres aplicar.</p>
 </div>
 
+<div class="vacante">
+<div class="vacante-img"><span class="tag-verde"><i></i>VACANTE DISPONIBLE</span><img src="logo-buscados-01.png" alt="Vacante Repartidor en Auto"></div>
+<div class="vacante-info">
+<h4><svg viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4M5 16h14M7 16a2 2 0 1 0 0.1 0M17 16a2 2 0 1 0 0.1 0"/></svg>Repartidor en Auto</h4>
+<p>Para pedidos grandes, mandados y entregas de negocios.</p>
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Auto propio, licencia vigente, celular, INE</span></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Horario flexible / Turno completo</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Saber manejar en ciudad</span></li>
+</ul>
+<div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $2,500</b> + bono por pedidos grandes</span></div>
+<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Repartidor%20en%20Auto'">APLICAR</button></div>
+</div>
+</div>
+
+<div class="vacante">
+<div class="vacante-img"><span class="tag-verde"><i></i>VACANTE DISPONIBLE</span><img src="logo-buscados-01.png" alt="Vacante Atención y Pedidos"></div>
+<div class="vacante-info">
+<h4><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>Atención y Pedidos</h4>
+<p>Contestar WhatsApp, tomar pedidos y coordinar repartidores.</p>
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Buena ortografía, celular, saber usar WhatsApp</span></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Medio tiempo / Desde casa</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Experiencia en atención al cliente</span></li>
+</ul>
+<div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $1,500</b> + bono por desempeño</span></div>
+<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Atencion%20y%20Pedidos'">APLICAR</button></div>
+</div>
+</div>
+
+</div>
+<p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Desliza hacia arriba o abajo para ver todas las vacantes.</p>
 </div>
 </div>
 
