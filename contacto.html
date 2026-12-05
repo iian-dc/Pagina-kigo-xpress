@@ -39,11 +39,20 @@
 .contacto p{font-size:13.5px;line-height:1.6;color:#CFCFCF}
 .info{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:12px}
 .info li{background:#141414;border:1px solid #222;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
-.info li .ico{width:44px;height:44px;min-width:44px;background:#E30613;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.info li .ico{width:44px;height:44px;min-width:44px;background:#E30613;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.info li .ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
 .info li b{display:block;font-size:14px}.info li span{font-size:12.5px;color:#aaa}.info li a{color:#fff;text-decoration:none;font-weight:800}
+.mapa{margin-top:12px;background:#141414;border:1px solid #222;border-radius:14px;padding:14px}
+.mapa-top{display:flex;gap:12px;align-items:center}
+.mapa-top .ico{width:44px;height:44px;min-width:44px;background:#E30613;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mapa-top .ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.mapa-top b{display:block;font-size:14px}.mapa-top span{font-size:12.5px;color:#aaa}
+.mapa iframe{width:100%;height:200px;border:0;border-radius:10px;margin-top:12px;display:block}
+.mapa-link{display:block;text-align:center;font-size:12px;font-weight:800;color:#fff;text-decoration:none;margin-top:10px}
 .form{background:#141414;border:1px solid #222;border-radius:16px;padding:20px}
 .form label{font-size:12px;font-weight:800;display:block;margin:12px 0 6px}.form input,.form select,.form textarea{width:100%;background:#0A0A0A;border:1px solid #333;border-radius:10px;padding:12px;color:#fff;font-size:13px;font-family:inherit;outline:none}.form input:focus,.form textarea:focus{border-color:#E30613}
-.btn-enviar{width:100%;background:#E30613;color:#fff;border:none;padding:14px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;margin-top:16px}
+.btn-enviar{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-enviar svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
 .footer{position:relative;background:#000;overflow:hidden;display:grid;grid-template-columns:1.1fr 1.2fr .7fr;align-items:center;min-height:130px;border-top:3px solid #E30613;border-bottom:8px solid #E30613}
 .footer-logo{padding:18px 26px;text-align:left}
 .footer-logo .logo-big{font-family:"Brush Script MT","Segoe Script",cursive;font-size:48px;line-height:.9;color:#fff;letter-spacing:-1px}
@@ -90,7 +99,7 @@
 <h1>¿CÓMO TE<br><em>AYUDAMOS?</em></h1>
 <h2>CONTÁCTANOS</h2>
 <p><b>Escríbenos y te contestamos rápido.</b> Para pedir, cotizar, trabajar con nosotros o ser negocio aliado. Estamos en Dolores Hidalgo, para ti.</p>
-<div class="hero-btns"><button class="btn-red" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20hacer%20un%20pedido'">WhatsApp directo</button></div>
+<div class="hero-btns"><button class="btn-red" onclick="location.href='https://wa.me/524182371993?text=%C2%BFHola%20Kigo%2C%20me%20pueden%20ayudar%20con%20un%20pedido%3F'">WhatsApp directo</button></div>
 </div>
 <div class="hero-img"><img src="kigo-xpress.png" alt="Kigo Xpress Contacto"></div>
 </div>
@@ -101,11 +110,15 @@
 <div class="linea"></div>
 <p>Elige cómo contactarnos. La forma más rápida es WhatsApp, ahí te contestamos al momento.</p>
 <ul class="info">
-<li><div class="ico">💬</div><div><b>WhatsApp</b><span><a href="https://wa.me/524181234567">418 123 4567 - Escríbenos ahora</a></span></div></li>
-<li><div class="ico">f</div><div><b>Facebook</b><span><a href="https://facebook.com" target="_blank">Kigo Xpress - Síguenos</a></span></div></li>
-<li><div class="ico">📍</div><div><b>Ubicación</b><span>Dolores Hidalgo, Guanajuato, México</span></div></li>
-<li><div class="ico">🕐</div><div><b>Horario</b><span>Lunes a Domingo • 9:00 AM - 10:00 PM</span></div></li>
+<li><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.3 1-1 1.5-2 1.5-3.5-.5-6.5-3.5-7-7-.5-1 .5-1.7 1.5-2l1 2z"/></svg></div><div><b>WhatsApp</b><span><a href="https://wa.me/524182371993">418 237 19 93 - Escríbenos ahora</a></span></div></li>
+<li><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><div><b>Facebook</b><span><a href="https://facebook.com" target="_blank">Kigo Xpress - Síguenos</a></span></div></li>
+<li><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Horario</b><span>Lunes a Domingo • 9:00 AM - 10:00 PM</span></div></li>
 </ul>
+<div class="mapa">
+<div class="mapa-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Ubicación</b><span>Avenida Norte 34 B, Dolores Hidalgo, Guanajuato, México</span></div></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Avenida+Norte+34+B+Dolores+Hidalgo+Guanajuato" target="_blank"><iframe src="https://www.google.com/maps?q=Avenida%20Norte%2034%20B%2C%20Dolores%20Hidalgo%2C%20Guanajuato&output=embed" loading="lazy" title="Mapa Kigo Xpress"></iframe></a>
+<a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=Avenida+Norte+34+B+Dolores+Hidalgo+Guanajuato" target="_blank">Abrir en Google Maps →</a>
+</div>
 </div>
 
 <div class="form">
@@ -113,19 +126,19 @@
 <p style="font-size:12.5px;color:#aaa;margin-top:6px">Llena esto y te abrimos WhatsApp con tu mensaje listo.</p>
 <label>Tu nombre</label><input id="nombre" type="text" placeholder="Ej: Juan Pérez">
 <label>¿Qué necesitas?</label>
-<select id="tipo"><option>Quiero hacer un pedido</option><option>Quiero un mandado</option><option>Quiero Moto Transporte</option><option>Quiero mi Amigo Secreto</option><option>Quiero trabajar con ustedes</option><option>Quiero ser negocio aliado</option><option>Otra duda</option></select>
+<select id="tipo"><option>Quiero hacer un pedido</option><option>Quiero un mandado</option><option>Quiero un auto transporte</option><option>Quiero trabajar con ustedes</option><option>Quiero hacer negocio aliado</option><option>Otra duda</option></select>
 <label>Tu mensaje</label><textarea id="mensaje" rows="4" placeholder="Ej: Quiero que me traigan 2 pizzas a la colonia..."></textarea>
-<button class="btn-enviar" onclick="enviarWhats()">ENVIAR POR WHATSAPP →</button>
+<button class="btn-enviar" onclick="enviarWhats()"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.3 1-1 1.5-2 1.5-3.5-.5-6.5-3.5-7-7-.5-1 .5-1.7 1.5-2l1 2z"/></svg>ENVIAR POR WHATSAPP</button>
 <p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Te contestamos en cuanto lo veamos, normalmente en minutos.</p>
 </div>
 </div>
 
-<div class="footer"><div class="footer-logo"><div class="logo-big">Kigo <b>X</b>press</div><div class="logo-sub">LA SOLUCIÓN A TU ALCANCE</div></div><div class="footer-slogan">Juntos llegamos más lejos</div><div class="footer-red"><b>Síguenos</b><div class="socials"><a href="https://facebook.com" target="_blank">f</a><span></span><a href="https://wa.me/524181234567" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.3 1-1 1.5-2 1.5-3.5-.5-6.5-3.5-7-7-.5-1 .5-1.7 1.5-2l1 2z"/></svg></a></div></div></div>
+<div class="footer"><div class="footer-logo"><div class="logo-big">Kigo <b>X</b>press</div><div class="logo-sub">LA SOLUCIÓN A TU ALCANCE</div></div><div class="footer-slogan">Juntos llegamos más lejos</div><div class="footer-red"><b>Síguenos</b><div class="socials"><a href="https://facebook.com" target="_blank">f</a><span></span><a href="https://wa.me/524182371993" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.3 1-1 1.5-2 1.5-3.5-.5-6.5-3.5-7-7-.5-1 .5-1.7 1.5-2l1 2z"/></svg></a></div></div></div>
 <div class="legal">Kigo Xpress • Dolores Hidalgo, Gto.</div>
 </div>
 <script>
 function abrirMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function cerrarMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
-function enviarWhats(){let n=document.getElementById('nombre').value||'Hola';let t=document.getElementById('tipo').value;let m=document.getElementById('mensaje').value||'';let txt='Hola Kigo, soy '+n+'. '+t+'. '+m;window.open('https://wa.me/524181234567?text='+encodeURIComponent(txt),'_blank')}
+function enviarWhats(){let n=document.getElementById('nombre').value||'Hola';let t=document.getElementById('tipo').value;let m=document.getElementById('mensaje').value||'';let txt='Hola Kigo, soy '+n+'. '+t+'. '+m;window.open('https://wa.me/524182371993?text='+encodeURIComponent(txt),'_blank')}
 </script>
 </body></html>
