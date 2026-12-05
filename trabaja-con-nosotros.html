@@ -41,9 +41,12 @@
 .lista{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
 .lista li{background:#141414;border:1px solid #222;border-radius:12px;padding:13px 14px;font-size:13px;line-height:1.5}
 .lista li b{color:#fff}.lista li span{color:#E30613;font-weight:900;margin-right:6px}
-.vacante{background:#141414;border:1px solid #222;border-radius:16px;padding:18px;margin-bottom:14px}
+.vacante{background:#141414;border:1px solid #222;border-radius:16px;padding:18px;margin-bottom:14px;overflow:hidden}
+.vacante-img{margin:-18px -18px 16px -18px;border-radius:16px 16px 0 0;overflow:hidden}
+.vacante-img img{width:100%;height:220px;object-fit:cover;display:block}
 .vacante .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .vacante h4{font-size:16px}.vacante .tag{background:#E30613;color:#fff;font-size:10px;font-weight:900;padding:6px 10px;border-radius:999px}
+.vacante .tag-verde{background:#25D366;color:#fff;font-size:10px;font-weight:900;padding:6px 10px;border-radius:999px}
 .vacante p{font-size:12.5px;color:#CFCFCF;line-height:1.55;margin-top:8px}
 .vacante ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#CFCFCF}
 .vacante ul li:before{content:"✔ ";color:#E30613;font-weight:900}
@@ -126,30 +129,17 @@
 <div class="linea"></div>
 
 <div class="vacante">
-<div class="top"><h4>🛵 Repartidor en Moto</h4><span class="tag">URGENTE</span></div>
+<div class="vacante-img"><img src="logo-buscados-01.png" alt="Vacante Repartidor en Moto"></div>
+<div class="top"><h4>🛵 Repartidor en Moto</h4><span class="tag-verde">● VACANTE DISPONIBLE</span></div>
 <p>Entrega de comida, mandados y paquetes en Dolores Hidalgo.</p>
 <ul><li>Requisitos: Moto propia, licencia, celular con WhatsApp, INE</li><li>Horario: Flexible, tú eliges tu turno</li><li>Experiencia: No necesaria, te capacitamos</li></ul>
-<div class="pago"><b>💰 Pago:</b> Por entrega + propinas. Ganas según lo que trabajes. Pago semanal, claro y sin vueltas.</div>
-</div>
-
-<div class="vacante">
-<div class="top"><h4>🚗 Repartidor en Auto</h4><span class="tag">DISPONIBLE</span></div>
-<p>Para pedidos grandes, mandados y entregas de negocios.</p>
-<ul><li>Requisitos: Auto propio, licencia vigente, celular, INE</li><li>Horario: Flexible / Turno completo</li><li>Experiencia: Manejar en ciudad</li></ul>
-<div class="pago"><b>💰 Pago:</b> Por entrega + bono por pedidos grandes. Pago semanal.</div>
-</div>
-
-<div class="vacante">
-<div class="top"><h4>📱 Atención y Pedidos</h4><span class="tag">MEDIO TIEMPO</span></div>
-<p>Contestar WhatsApp, tomar pedidos y coordinar repartidores.</p>
-<ul><li>Requisitos: Buena ortografía, celular, saber usar WhatsApp</li><li>Horario: Medio tiempo / Desde casa</li><li>Experiencia: Atención al cliente</li></ul>
-<div class="pago"><b>💰 Pago:</b> Sueldo base + bono por desempeño. Pago quincenal.</div>
-</div>
-
+<div class="pago"><b>💰 Salario:</b> Por entrega + propinas. Ganas según lo que trabajes. Pago semanal, claro y sin vueltas.</div>
 <div class="btns-trabajo">
-<button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20trabajar%20con%20ustedes.%20Me%20interesa%20la%20vacante%20de%3A'">QUIERO TRABAJAR - POSTULARME</button>
+<button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Repartidor%20en%20Moto'">APLICAR</button>
 </div>
-<p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Al dar clic te abrimos WhatsApp para que nos digas qué vacante te interesa.</p>
+<p style="font-size:11px;color:#888;margin-top:10px;text-align:center">Al dar clic te abrimos WhatsApp para que nos digas que quieres aplicar.</p>
+</div>
+
 </div>
 </div>
 
