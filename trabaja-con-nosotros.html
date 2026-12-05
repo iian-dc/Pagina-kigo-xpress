@@ -48,6 +48,9 @@
 .vacante-img img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
 .vacante .tag-verde{position:absolute;top:10px;left:10px;background:#25D366;color:#fff;font-size:10px;font-weight:900;padding:7px 10px;border-radius:999px;display:flex;align-items:center;gap:5px;z-index:2}
 .vacante .tag-verde i{width:7px;height:7px;background:#fff;border-radius:50%;display:block}
+.vacante .tag-gris{position:absolute;top:10px;left:10px;background:#555;color:#fff;font-size:10px;font-weight:900;padding:7px 10px;border-radius:999px;display:flex;align-items:center;gap:5px;z-index:2}
+.vacante .tag-gris i{width:7px;height:7px;background:#ccc;border-radius:50%;display:block}
+.vacante-ocupada{opacity:.75}
 .vacante-info{padding:16px}
 .vacante-fecha{font-size:11px;color:#aaa;display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .vacante-fecha svg{width:14px;height:14px;stroke:#aaa;fill:none;stroke-width:2;flex-shrink:0}
@@ -62,6 +65,7 @@
 .vacante .pago b{color:#fff}
 .btns-trabajo{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .btn-trabajo-rojo{background:#E30613;color:#fff;border:none;padding:13px 24px;font-weight:900;font-size:13px;cursor:pointer;border-radius:999px;width:100%}
+.btn-trabajo-gris{background:#555;color:#ccc;border:none;padding:13px 24px;font-weight:900;font-size:13px;cursor:not-allowed;border-radius:999px;width:100%;opacity:.8}
 .footer{position:relative;background:#000;overflow:hidden;display:grid;grid-template-columns:1.1fr 1.2fr .7fr;align-items:center;min-height:130px;border-top:3px solid #E30613;border-bottom:8px solid #E30613}
 .footer-logo{padding:18px 26px;text-align:left}
 .footer-logo .logo-big{font-family:"Brush Script MT","Segoe Script",cursive;font-size:48px;line-height:.9;color:#fff;letter-spacing:-1px}
@@ -150,7 +154,7 @@
 <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Experiencia no necesaria, te capacitamos</span></li>
 </ul>
 <div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $2,000</b> + propinas</span></div>
-<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Repartidor%20en%20Moto'">APLICAR</button></div>
+<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524182371993?text=Hola%20Kigo%2C%20vi%20la%20vacante%20de%20Repartidor%20en%20Moto.%20Salario%20semanal%3A%20%242%2C000%20%2B%20propinas.%20Horario%20flexible%2C%20tu%20eliges%20tu%20turno.%20Requisitos%3A%20Moto%20propia%2C%20licencia%2C%20celular%20con%20WhatsApp%2C%20INE.%20%C2%BFA%C3%BAn%20sigue%20disponible%3F%20Quiero%20aplicar.'">APLICAR</button></div>
 </div>
 </div>
 
@@ -166,7 +170,7 @@
 <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Saber manejar en ciudad</span></li>
 </ul>
 <div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $2,500</b> + bono por pedidos grandes</span></div>
-<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Repartidor%20en%20Auto'">APLICAR</button></div>
+<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524182371993?text=Hola%20Kigo%2C%20vi%20la%20vacante%20de%20Repartidor%20en%20Auto.%20Salario%20semanal%3A%20%242%2C500%20%2B%20bono%20por%20pedidos%20grandes.%20Horario%20flexible%20%2F%20Turno%20completo.%20Requisitos%3A%20Auto%20propio%2C%20licencia%20vigente%2C%20celular%2C%20INE.%20%C2%BFA%C3%BAn%20sigue%20disponible%3F%20Quiero%20aplicar.'">APLICAR</button></div>
 </div>
 </div>
 
@@ -182,7 +186,23 @@
 <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Experiencia en atención al cliente</span></li>
 </ul>
 <div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $1,500</b> + bono por desempeño</span></div>
-<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524181234567?text=Hola%20Kigo%2C%20quiero%20aplicar%20a%20la%20vacante%20de%20Atencion%20y%20Pedidos'">APLICAR</button></div>
+<div class="btns-trabajo"><button class="btn-trabajo-rojo" onclick="location.href='https://wa.me/524182371993?text=Hola%20Kigo%2C%20vi%20la%20vacante%20de%20Atencion%20y%20Pedidos.%20Salario%20semanal%3A%20%241%2C500%20%2B%20bono%20por%20desempeno.%20Horario%20medio%20tiempo%20%2F%20Desde%20casa.%20Requisitos%3A%20Buena%20ortografia%2C%20celular%2C%20saber%20usar%20WhatsApp.%20%C2%BFA%C3%BAn%20sigue%20disponible%3F%20Quiero%20aplicar.'">APLICAR</button></div>
+</div>
+</div>
+
+<div class="vacante vacante-ocupada">
+<div class="vacante-img"><span class="tag-gris"><i></i>VACANTE OCUPADA</span><img src="logo-buscados-01.png" alt="Vacante Repartidor Nocturno"></div>
+<div class="vacante-info">
+<div class="vacante-fecha"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Publicado: 20 Nov 2026</div>
+<h4><svg viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 0.1 0M19 17a2 2 0 1 0 0.1 0M7 17h10M7 17l2-7h4l2 7M9 10l3-4h2"/></svg>Repartidor Nocturno</h4>
+<p>Entrega de pedidos en turno de noche en Dolores Hidalgo.</p>
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Moto propia, licencia, celular con WhatsApp, INE</span></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Horario nocturno</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Experiencia no necesaria, te capacitamos</span></li>
+</ul>
+<div class="pago"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span><b>Salario semanal: $2,200</b> + propinas</span></div>
+<div class="btns-trabajo"><button class="btn-trabajo-gris" disabled>VACANTE OCUPADA</button></div>
 </div>
 </div>
 
