@@ -2,6 +2,8 @@
 <html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kigo Xpress - Únete a Nuestro Equipo</title>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:#0A0A0A;color:#fff}
 .page{max-width:1100px;margin:0 auto;background:#0A0A0A}
@@ -116,8 +118,8 @@
 </div>
 <div class="hero">
 <div class="hero-left">
-<h1>UNETE A NUESTRO<br><em> EQUIPO</em></h1>
-<p><b>En Kigo xpress.</b> buscamos personas con actitud, compromiso y ganas de crecer.</p>
+<h1 id="txt-titulo">UNETE A NUESTRO<br><em> EQUIPO</em></h1>
+<p id="txt-sub"><b>En Kigo xpress.</b> buscamos personas con actitud, compromiso y ganas de crecer.</p>
 <div class="hero-btns"><button class="btn-red" onclick="location.href='trabaja-con-nosotros.html'">Ver vacantes</button></div>
 </div>
 <div class="hero-img">
@@ -135,7 +137,7 @@
 </div>
 </div>
 </div>
-<div class="section" id="vacantes"><h3>¿Por qué unirte a <span>Kigo Xpress?</span></h3><p>En Kigo xpress no solo repartes pedidos, formas parte de una empresa de logística en crecimiento que mueve a Dolores Hidalgo.Aquí tienes ingresos claros desde tu primera semana, horarios flexibles que se adaptan a tu vida, rutas organizadas y un equipo que te respalda en todo momento. Tú pones tu esfuerzo, nosotros ponemos la estructura, la tecnología y las oportunidades para que crezcas.</p>
+<div class="section" id="vacantes"><h3>¿Por qué unirte a <span>Kigo Xpress?</span></h3><p id="txt-porque">En Kigo xpress no solo repartes pedidos, formas parte de una empresa de logística en crecimiento que mueve a Dolores Hidalgo.Aquí tienes ingresos claros desde tu primera semana, horarios flexibles que se adaptan a tu vida, rutas organizadas y un equipo que te respalda en todo momento. Tú pones tu esfuerzo, nosotros ponemos la estructura, la tecnología y las oportunidades para que crezcas.</p>
 <div class="cards">
 <div class="img-card"><img src="clientes.png" alt="Clientes"><button class="img-btn" type="button">Clientes</button></div>
 <div class="img-card"><img src="kigo-xpress.png" alt="Automandados"><button class="img-btn" type="button">Moto mandados</button></div>
@@ -145,7 +147,7 @@
 <div>
 <h3>KIGO XPRESS ES TU<br><span class="anim-letras"><i style="--d:0s">M</i><i style="--d:.15s">E</i><i style="--d:.3s">J</i><i style="--d:.45s">O</i><i style="--d:.6s">R</i><i class="esp"></i><i style="--d:.75s">O</i><i style="--d:.9s">P</i><i style="--d:1.05s">C</i><i style="--d:1.2s">I</i><i style="--d:1.35s">Ó</i><i style="--d:1.5s">N</i></span></h3>
 <div class="linea"></div>
-<p>Hoy en día, gracias a la calidad integral de nuestro servicio, hemos logrado ganarnos la confianza de los negocios y clientes de Dolores Hidalgo. Entregas rápidas, rutas organizadas y un equipo que te respalda en todo momento.</p>
+<p id="txt-mejor">Hoy en día, gracias a la calidad integral de nuestro servicio, hemos logrado ganarnos la confianza de los negocios y clientes de Dolores Hidalgo. Entregas rápidas, rutas organizadas y un equipo que te respalda en todo momento.</p>
 <div class="pilares">
 <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><b>ENTREGAMOS</b><span>Rápido</span></div>
 <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6.5-8 11-8 11z"/></svg></div><b>TRABAJAMOS</b><span>Con el corazón</span></div>
@@ -159,10 +161,23 @@
 </div>
 <div class="valores-img"><img src="logo-buscados-01.png" alt="Repartidor Kigo Xpress"></div>
 </div>
-<div class="footer"><div class="footer-logo"><div class="logo-big">Kigo <b>X</b>press</div><div class="logo-sub">LA SOLUCIÓN A TU ALCANCE</div></div><div class="footer-slogan">Juntos llegamos más lejos</div><div class="footer-red"><b>Síguenos</b><div class="socials"><a href="https://facebook.com" target="_blank" aria-label="Facebook">f</a><span></span><a href="https://wa.me/524181234567" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.3 1-1 1.5-2 1.5-3.5-.5-6.5-3.5-7-7-.5-1 .5-1.7 1.5-2l1 2z"/></svg></a></div></div></div>
+<div class="footer"><div class="footer-logo"><div class="logo-big">Kigo <b>X</b>press</div><div class="logo-sub">LA SOLUCIÓN A TU ALCANCE</div></div><div class="footer-slogan" id="txt-slogan">Juntos llegamos más lejos</div><div class="footer-red"><b>Síguenos</b><div class="socials"><a id="link-fb" href="https://facebook.com" target="_blank" aria-label="Facebook">f</a><span></span><a id="link-wa" href="https://wa.me/524181234567" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.3 1-1 1.5-2 1.5-3.5-.5-6.5-3.5-7-7-.5-1 .5-1.7 1.5-2l1 2z"/></svg></a></div></div></div>
 <div class="legal">Kigo Xpress • Dolores Hidalgo, Gto.</div>
 </div>
 <script>
+const firebaseConfig = { apiKey: "AIzaSyAsRa2QW9-l3vuh_mWa0ZhJh6ZSPNRRIkM", authDomain: "registro-ventas-kigo.firebaseapp.com", databaseURL: "https://registro-ventas-kigo-default-rtdb.firebaseio.com", projectId: "registro-ventas-kigo", storageBucket: "registro-ventas-kigo.firebasestorage.app", messagingSenderId: "494693818399", appId: "1:494693818399:web:34312307ec5cd52190752a" };
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+db.ref('paginaWeb/inicio').on('value', function(s){
+  let d = s.val() || {};
+  if(d.titulo) document.getElementById('txt-titulo').innerHTML = d.titulo.replace('EQUIPO','<br><em> EQUIPO</em>');
+  if(d.sub) document.getElementById('txt-sub').innerText = d.sub;
+  if(d.porque) document.getElementById('txt-porque').innerText = d.porque;
+  if(d.mejor) document.getElementById('txt-mejor').innerText = d.mejor;
+  if(d.slogan) document.getElementById('txt-slogan').innerText = d.slogan;
+  if(d.wa) document.getElementById('link-wa').href = 'https://wa.me/' + d.wa;
+  if(d.fb) document.getElementById('link-fb').href = d.fb;
+});
 function abrirMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function cerrarMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawer').classList.remove('show');document.getElementById('overlay').classList.remove('show')}
 let actual=0;let total=3;let timer;
