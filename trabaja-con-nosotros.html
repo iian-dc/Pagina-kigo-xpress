@@ -67,7 +67,36 @@
 .footer-red .socials a{width:38px;height:38px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
 .footer-red .socials span{width:1px;height:28px;background:#fff;display:block}
 .legal{text-align:center;padding:14px;font-size:11px;color:#666}
-@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.trabajo{grid-template-columns:1fr;padding:22px 18px}.vacante{grid-template-columns:1fr}.vacante-img img{min-height:180px}.vacantes-scroll{height:520px}.footer{grid-template-columns:1fr;min-height:0}.footer-logo{text-align:center}.footer-logo .logo-sub{justify-content:center}.footer-slogan{font-size:19px;padding:6px 18px 16px}.footer-red{clip-path:none;padding:18px}}
+/* FORMULARIO EN EL CENTRO */
+.modal-fondo{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:999;padding:12px}
+.modal-fondo.show{display:flex}
+.modal-form{background:#fff;color:#111;border-radius:20px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-form h4{font-size:18px}.modal-form h4 span{color:#E30613}
+.modal-form .sub{font-size:12.5px;color:#666;margin:4px 0 12px;line-height:1.4}
+.pasos{display:flex;gap:6px;margin-bottom:14px}
+.paso{flex:1;text-align:center;font-size:11px;font-weight:800;padding:8px;border-radius:999px;background:#f3f4f6;color:#999}
+.paso.activo{background:#E30613;color:#fff}
+.paso-form{display:none}.paso-form.activo{display:block}
+.modal-form label{font-size:12px;font-weight:700;display:block;margin:11px 0 4px}
+.modal-form input,.modal-form textarea,.modal-form select{width:100%;border:1.3px solid #e0e0e0;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;font-family:inherit}
+.modal-form textarea{min-height:60px;resize:vertical}
+.modal-form input:focus,.modal-form textarea:focus,.modal-form select:focus{border-color:#E30613}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.opciones{display:flex;gap:8px;flex-wrap:wrap}
+.opciones label{margin:0;font-weight:600;display:flex;align-items:center;gap:6px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:999px;padding:8px 12px;cursor:pointer}
+.opciones label input{width:auto;padding:0}
+.check-final{font-size:12px;color:#666;display:flex;gap:8px;align-items:flex-start;margin-top:14px;line-height:1.4}
+.check-final input{width:18px;height:18px;margin-top:2px}
+.btns-form{display:flex;gap:8px;margin-top:16px}
+.btn-atras{flex:1;background:#f3f4f6;border:none;border-radius:999px;padding:13px;font-weight:800;cursor:pointer}
+.btn-siguiente{flex:1;background:#E30613;color:#fff;border:none;border-radius:999px;padding:13px;font-weight:800;cursor:pointer}
+.btn-cerrar-form{width:100%;background:#f3f4f6;border:none;border-radius:999px;padding:11px;font-weight:800;cursor:pointer;margin-top:10px}
+.modal-ok{background:#fff;color:#111;border-radius:20px;width:100%;max-width:360px;padding:24px;text-align:center}
+.modal-ok .check{width:56px;height:56px;border-radius:50%;background:#E8F5E9;color:#1B8C3A;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.modal-ok h4{font-size:17px}.modal-ok p{font-size:13px;color:#666;margin:6px 0 14px;line-height:1.5}
+.modal-ok button{width:100%;background:#E30613;color:#fff;border:none;border-radius:999px;padding:12px;font-weight:800;cursor:pointer}
+@media(max-width:780px){.header{padding:10px 14px}.nav-pc{display:none}.btn-menu{display:flex}.header-left{height:46px}.header-left img{height:46px}.hero{grid-template-columns:1fr}.hero-left{padding:22px 18px 10px}.hero-left h1{font-size:38px}.hero-left h2{font-size:23px}.hero-img{min-height:260px}.trabajo{grid-template-columns:1fr;padding:22px 18px}.vacante{grid-template-columns:1fr}.vacante-img img{min-height:180px}.vacantes-scroll{height:520px}.footer{grid-template-columns:1fr;min-height:0}.footer-logo{text-align:center}.footer-logo .logo-sub{justify-content:center}.footer-slogan{font-size:19px;padding:6px 18px 16px}.footer-red{clip-path:none;padding:18px}.fila,.fila3{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="page">
@@ -123,6 +152,103 @@
 <div class="footer"><div class="footer-logo"><div class="logo-big">Kigo <b>X</b>press</div><div class="logo-sub">LA SOLUCIÓN A TU ALCANCE</div></div><div class="footer-slogan" id="t-slogan">Juntos llegamos más lejos</div><div class="footer-red"><b>Síguenos</b><div class="socials"><a id="link-fb" href="https://facebook.com" target="_blank">f</a><span></span><a id="link-wa" href="https://wa.me/524181234567" target="_blank">WA</a></div></div></div>
 <div class="legal">Kigo Xpress • Dolores Hidalgo, Gto.</div>
 </div>
+
+<!-- FORMULARIO APLICAR - CENTRO DE LA PANTALLA -->
+<div id="modal-aplicar" class="modal-fondo">
+<div class="modal-form">
+<h4>Proceso de Entrevista<br><span>Repartidor Moto Mandados - Dolores Hidalgo</span></h4>
+<p class="sub">Vacante: <b id="vacante-nombre">Repartidor en Moto</b><br>Llena los 3 pasos, tal cual como tu hoja de entrevista.</p>
+<div class="pasos"><div class="paso activo" id="paso-ind-1">1. Datos personales</div><div class="paso" id="paso-ind-2">2. Experiencia</div><div class="paso" id="paso-ind-3">3. Moto y entrevista</div></div>
+
+<!-- PASO 1 -->
+<div class="paso-form activo" id="paso-1">
+<h4>1. Datos Personales</h4>
+<label>Nombre completo *</label><input id="f-nombre" placeholder="Nombre completo">
+<div class="fila"><div><label>Fecha de nacimiento</label><input id="f-nacimiento" type="date"></div><div><label>Edad</label><input id="f-edad" type="number" placeholder="Edad"></div></div>
+<div class="fila"><div><label>CURP</label><input id="f-curp" placeholder="CURP"></div><div><label>RFC</label><input id="f-rfc" placeholder="RFC"></div></div>
+<label>Dirección / Domicilio</label><input id="f-direccion" placeholder="Calle, número, colonia">
+<div class="fila3"><div><label>Colonia</label><input id="f-colonia" placeholder="Colonia"></div><div><label>Ciudad</label><input id="f-ciudad" placeholder="Dolores Hidalgo"></div><div><label>Municipio</label><input id="f-municipio" placeholder="Municipio"></div></div>
+<div class="fila"><div><label>Celular / WhatsApp *</label><input id="f-celular" placeholder="Celular / WhatsApp"></div><div><label>Identificación oficial</label><select id="f-identificacion"><option>INE</option><option>Pasaporte</option><option>Otra</option></select></div></div>
+<label>Licencia vigente</label>
+<div class="opciones"><label><input type="radio" name="licencia" value="Sí" checked> Sí</label><label><input type="radio" name="licencia" value="No"> No</label></div>
+<label>Tipo de licencia</label><input id="f-tipo-licencia" placeholder="Tipo de licencia">
+<div class="fila3"><div><label>Estado civil</label><select id="f-civil"><option>Soltero</option><option>Casado</option><option>Unión libre</option><option>Otro</option></select></div><div><label>¿Tienes hijos?</label><select id="f-hijos"><option>No</option><option>Sí</option></select></div><div><label>¿Cuántos?</label><input id="f-cuantos" type="number" placeholder="0"></div></div>
+<h4 style="margin-top:16px">2. Datos Familiares</h4>
+<label>Esposa(o) / Pareja</label><input id="f-pareja" placeholder="Nombre">
+<label>Papá</label><input id="f-papa" placeholder="Nombre papá">
+<label>Mamá</label><input id="f-mama" placeholder="Nombre mamá">
+<h4 style="margin-top:16px">3. Referencias Familiares</h4>
+<label>Referencia Familiar 1</label><input id="f-ref1-nombre" placeholder="Nombre">
+<div class="fila"><div><label>Parentesco</label><input id="f-ref1-parentesco" placeholder="Parentesco"></div><div><label>Celular</label><input id="f-ref1-celular" placeholder="Celular"></div></div>
+<label>Domicilio</label><input id="f-ref1-dom" placeholder="Domicilio">
+<label>Referencia Familiar 2</label><input id="f-ref2-nombre" placeholder="Nombre">
+<div class="fila"><div><label>Parentesco</label><input id="f-ref2-parentesco" placeholder="Parentesco"></div><div><label>Celular</label><input id="f-ref2-celular" placeholder="Celular"></div></div>
+<label>Domicilio</label><input id="f-ref2-dom" placeholder="Domicilio">
+</div>
+
+<!-- PASO 2 -->
+<div class="paso-form" id="paso-2">
+<h4>1. Experiencia Laboral</h4>
+<label>Último trabajo / empresa</label><input id="f-ultimo" placeholder="Último trabajo / empresa">
+<div class="fila"><div><label>Tiempo que duró</label><input id="f-duracion" placeholder="Tiempo que duró"></div><div><label>Motivo de salida</label><input id="f-salida" placeholder="Motivo de salida"></div></div>
+<label>Actividad que realizaba</label><textarea id="f-actividad" placeholder="Actividad que realizaba"></textarea>
+<div class="fila"><div><label>Nombre jefe inmediato</label><input id="f-jefe" placeholder="Nombre jefe inmediato"></div><div><label>Celular jefe inmediato</label><input id="f-jefe-cel" placeholder="Celular jefe"></div></div>
+<label>¿Podemos pedir referencias?</label>
+<div class="opciones"><label><input type="radio" name="referencias" value="Sí" checked> Sí</label><label><input type="radio" name="referencias" value="No"> No</label></div>
+<h4 style="margin-top:16px">2. Experiencia en Moto Mandados</h4>
+<label>¿Trabaja actualmente en otra empresa?</label>
+<div class="opciones"><label><input type="radio" name="otra-empresa" value="No" checked> No</label><label><input type="radio" name="otra-empresa" value="Sí"> Sí</label></div>
+<div class="fila"><div><label>¿Cuál?</label><input id="f-otra-cual" placeholder="¿Cuál?"></div><div><label>¿Desde cuándo?</label><input id="f-desde" placeholder="¿Desde cuándo?"></div></div>
+<label>Horario</label><input id="f-horario-exp" placeholder="Horario">
+<label>Experiencia en repartos</label><textarea id="f-exp-repartos" placeholder="Experiencia en repartos"></textarea>
+<label>¿Conoce Dolores Hidalgo?</label>
+<div class="opciones"><label><input type="radio" name="conoce" value="Sí" checked> Sí</label><label><input type="radio" name="conoce" value="No"> No</label></div>
+<label>Especifique / Colonias que conoce mejor</label><textarea id="f-colonias" placeholder="Colonias que conoce mejor"></textarea>
+</div>
+
+<!-- PASO 3 -->
+<div class="paso-form" id="paso-3">
+<h4>Moto y Disponibilidad</h4>
+<label>¿Moto propia?</label>
+<div class="opciones"><label><input type="radio" name="moto" value="Sí" checked> Sí</label><label><input type="radio" name="moto" value="No"> No</label></div>
+<div class="fila3"><div><label>Marca</label><input id="f-marca" placeholder="Marca"></div><div><label>Modelo</label><input id="f-modelo" placeholder="Modelo"></div><div><label>Año</label><input id="f-anio" placeholder="Año"></div></div>
+<div class="fila"><div><label>Placas</label><input id="f-placas" placeholder="Placas"></div><div><label>Tarjeta de circulación</label><select id="f-tarjeta"><option>Sí</option><option>No</option></select></div></div>
+<label>Estado de la moto</label>
+<select id="f-estado-moto"><option>Buena</option><option>Regular</option><option>Requiere mantenimiento</option></select>
+<div class="fila"><div><label>¿Tiene casco?</label><select id="f-casco"><option>Sí</option><option>No</option></select></div><div><label>¿Celular con datos?</label><select id="f-datos"><option>Sí</option><option>No</option></select></div></div>
+<label>Horario disponible</label><input id="f-horario-disp" placeholder="Horario disponible">
+<label>¿Fines de semana y festivos?</label>
+<div class="opciones"><label><input type="radio" name="fines" value="Sí" checked> Sí</label><label><input type="radio" name="fines" value="No"> No</label></div>
+<label>Horario fines de semana</label><input id="f-horario-fines" placeholder="Horario">
+<label>¿Trabajo por comisión?</label>
+<div class="opciones"><label><input type="radio" name="comision" value="Sí" checked> Sí</label><label><input type="radio" name="comision" value="No"> No</label></div>
+<label>Comentarios</label><textarea id="f-comentarios" placeholder="Comentarios"></textarea>
+<h4 style="margin-top:16px">Preguntas de Entrevista</h4>
+<label>1. ¿Por qué quieres trabajar aquí?</label><textarea id="f-p1"></textarea>
+<label>2. ¿Qué harías si un cliente dice que no recibió su pedido?</label><textarea id="f-p2"></textarea>
+<label>3. ¿Qué harías si se poncha la moto en un reparto urgente?</label><textarea id="f-p3"></textarea>
+<label>4. ¿Qué harías si un cliente quiere pagar menos?</label><textarea id="f-p4"></textarea>
+<label>5. ¿Cómo manejas el dinero de los cobros?</label><textarea id="f-p5"></textarea>
+<label>6. ¿Has tenido accidentes en moto? Descríbelos brevemente.</label><textarea id="f-p6"></textarea>
+<label>7. ¿Has tenido problemas con la policía o con clientes? Descríbelos brevemente.</label><textarea id="f-p7"></textarea>
+<label>Firma del entrevistado - escribe tu nombre completo como firma</label><input id="f-firma" placeholder="Firma del entrevistado">
+<label>Fecha</label><input id="f-fecha" type="date">
+<label class="check-final"><input type="checkbox" id="f-declaro" checked> Declaro que la información proporcionada es verdadera.</label>
+</div>
+
+<div class="btns-form">
+<button class="btn-atras" id="btn-atras" onclick="cambiarPaso(-1)" style="display:none">← Atrás</button>
+<button class="btn-siguiente" id="btn-siguiente" onclick="cambiarPaso(1)">Siguiente →</button>
+<button class="btn-siguiente" id="btn-enviar" onclick="enviarPostulacion()" style="display:none">Enviar mi aplicación</button>
+</div>
+<button class="btn-cerrar-form" onclick="cerrarAplicar()">Cancelar</button>
+</div>
+</div>
+
+<div id="modal-aplicar-ok" class="modal-fondo">
+<div class="modal-ok"><div class="check">✓</div><h4>¡Aplicación enviada!</h4><p>Gracias por aplicar a Kigo Xpress.<br>Ya recibimos tu información y te contactamos por WhatsApp.</p><button onclick="cerrarAplicarOk()">Perfecto</button></div>
+</div>
+
 <script>
 const firebaseConfig = { apiKey: "AIzaSyAsRa2QW9-l3vuh_mWa0ZhJh6ZSPNRRIkM", authDomain: "registro-ventas-kigo.firebaseapp.com", databaseURL: "https://registro-ventas-kigo-default-rtdb.firebaseio.com", projectId: "registro-ventas-kigo", storageBucket: "registro-ventas-kigo.firebasestorage.app", messagingSenderId: "494693818399", appId: "1:494693818399:web:34312307ec5cd52190752a" };
 firebase.initializeApp(firebaseConfig);
@@ -145,12 +271,67 @@ db.ref('paginaWeb/trabaja').on('value', function(s){
 });
 function pintarVacantes(vacantes){
   let html='';
-  vacantes.forEach(v=>{
+  vacantes.forEach((v,i)=>{
     let disp=v.estado==='disponible';
-    let msg='Hola Kigo, vi la vacante de '+v.puesto+'. Salario: '+v.salario+'. ¿Aún sigue disponible? Quiero aplicar.';
-    html+='<div class="vacante '+(disp?'':'vacante-ocupada')+'"><div class="vacante-img"><span class="'+(disp?'tag-verde':'tag-gris')+'">'+(disp?'VACANTE DISPONIBLE':'VACANTE OCUPADA')+'</span><img src="logo-buscados-01.png"></div><div class="vacante-info"><div class="vacante-fecha">Publicado: '+v.fecha+'</div><h4>'+v.puesto+'</h4><p>'+v.desc+'</p><ul><li>✔ '+v.req+'</li><li>🕒 '+v.horario+'</li><li>✔ Experiencia no necesaria, te capacitamos</li></ul><div class="pago"><b>Salario semanal: '+v.salario+'</b></div><div class="btns-trabajo">'+(disp?'<button class="btn-trabajo-rojo" onclick="location.href=\'https://wa.me/'+v.wa+'?text='+encodeURIComponent(msg)+'\'">APLICAR</button>':'<button class="btn-trabajo-gris" disabled>VACANTE OCUPADA</button>')+'</div></div></div>';
+    let img = v.imagen || 'logo-buscados-01.png';
+    html+='<div class="vacante '+(disp?'':'vacante-ocupada')+'"><div class="vacante-img"><span class="'+(disp?'tag-verde':'tag-gris')+'">'+(disp?'VACANTE DISPONIBLE':'VACANTE OCUPADA')+'</span><img src="'+img+'"></div><div class="vacante-info"><div class="vacante-fecha">Publicado: '+v.fecha+'</div><h4>'+v.puesto+'</h4><p>'+v.desc+'</p><ul><li>✔ '+v.req+'</li><li>🕒 '+v.horario+'</li><li>✔ '+(v.exp||'Experiencia no necesaria, te capacitamos')+'</li></ul><div class="pago"><b>Salario semanal: '+v.salario+'</b></div><div class="btns-trabajo">'+(disp?'<button class="btn-trabajo-rojo" onclick="abrirAplicar(\''+v.puesto.replace(/'/g,'')+'\')">APLICAR</button>':'<button class="btn-trabajo-gris" disabled>VACANTE OCUPADA</button>')+'</div></div></div>';
   });
-  document.getElementById('lista-vacantes').innerHTML=html;
+  document.getElementById('lista-vacantes').innerHTML=html || '<p style="color:#aaa;font-size:13px;text-align:center;padding:20px">No hay vacantes disponibles por ahora.</p>';
+}
+// FORMULARIO APLICAR
+let pasoActual = 1;
+let vacanteActual = '';
+function abrirAplicar(puesto){
+  vacanteActual = puesto || 'Repartidor en Moto';
+  document.getElementById('vacante-nombre').innerText = vacanteActual;
+  pasoActual = 1; mostrarPaso();
+  document.getElementById('modal-aplicar').classList.add('show');
+}
+function cerrarAplicar(){ document.getElementById('modal-aplicar').classList.remove('show'); }
+function cerrarAplicarOk(){ document.getElementById('modal-aplicar-ok').classList.remove('show'); }
+function mostrarPaso(){
+  [1,2,3].forEach(n=>{
+    document.getElementById('paso-'+n).classList.toggle('activo', n===pasoActual);
+    document.getElementById('paso-ind-'+n).classList.toggle('activo', n===pasoActual);
+  });
+  document.getElementById('btn-atras').style.display = pasoActual===1 ? 'none' : 'block';
+  document.getElementById('btn-siguiente').style.display = pasoActual===3 ? 'none' : 'block';
+  document.getElementById('btn-enviar').style.display = pasoActual===3 ? 'block' : 'none';
+  document.querySelector('.modal-form').scrollTop = 0;
+}
+function cambiarPaso(dir){
+  if(dir===1 && pasoActual===1 && !document.getElementById('f-nombre').value.trim()){ alert('Por favor pon tu nombre completo para seguir.'); return; }
+  if(dir===1 && pasoActual===1 && !document.getElementById('f-celular').value.trim()){ alert('Por favor pon tu celular / WhatsApp para seguir.'); return; }
+  pasoActual = Math.min(3, Math.max(1, pasoActual+dir)); mostrarPaso();
+}
+function val(id){ return document.getElementById(id) ? document.getElementById(id).value : ''; }
+function radio(name){ let e=document.querySelector('input[name="'+name+'"]:checked'); return e ? e.value : ''; }
+function enviarPostulacion(){
+  if(!val('f-nombre').trim() || !val('f-celular').trim()){ alert('Por favor pon tu nombre y tu celular.'); pasoActual=1; mostrarPaso(); return; }
+  let datos = {
+    vacante: vacanteActual, fecha: new Date().toISOString(),
+    nombre: val('f-nombre'), nacimiento: val('f-nacimiento'), edad: val('f-edad'), curp: val('f-curp'), rfc: val('f-rfc'),
+    direccion: val('f-direccion'), colonia: val('f-colonia'), ciudad: val('f-ciudad'), municipio: val('f-municipio'),
+    celular: val('f-celular'), identificacion: val('f-identificacion'), licencia: radio('licencia'), tipoLicencia: val('f-tipo-licencia'),
+    estadoCivil: val('f-civil'), hijos: val('f-hijos'), cuantosHijos: val('f-cuantos'),
+    pareja: val('f-pareja'), papa: val('f-papa'), mama: val('f-mama'),
+    ref1: {nombre: val('f-ref1-nombre'), parentesco: val('f-ref1-parentesco'), celular: val('f-ref1-celular'), domicilio: val('f-ref1-dom')},
+    ref2: {nombre: val('f-ref2-nombre'), parentesco: val('f-ref2-parentesco'), celular: val('f-ref2-celular'), domicilio: val('f-ref2-dom')},
+    ultimoTrabajo: val('f-ultimo'), duracion: val('f-duracion'), motivoSalida: val('f-salida'), actividad: val('f-actividad'),
+    jefe: val('f-jefe'), jefeCelular: val('f-jefe-cel'), pedirReferencias: radio('referencias'),
+    otraEmpresa: radio('otra-empresa'), otraCual: val('f-otra-cual'), desde: val('f-desde'), horarioExp: val('f-horario-exp'),
+    expRepartos: val('f-exp-repartos'), conoceDolores: radio('conoce'), colonias: val('f-colonias'),
+    motoPropia: radio('moto'), marca: val('f-marca'), modelo: val('f-modelo'), anio: val('f-anio'), placas: val('f-placas'),
+    tarjeta: val('f-tarjeta'), estadoMoto: val('f-estado-moto'), casco: val('f-casco'), datosCelular: val('f-datos'),
+    horarioDisponible: val('f-horario-disp'), finesSemana: radio('fines'), horarioFines: val('f-horario-fines'),
+    comision: radio('comision'), comentarios: val('f-comentarios'),
+    p1: val('f-p1'), p2: val('f-p2'), p3: val('f-p3'), p4: val('f-p4'), p5: val('f-p5'), p6: val('f-p6'), p7: val('f-p7'),
+    firma: val('f-firma'), fechaFirma: val('f-fecha')
+  };
+  db.ref('postulaciones').push(datos).then(()=>{
+    cerrarAplicar();
+    document.getElementById('modal-aplicar-ok').classList.add('show');
+  });
 }
 </script>
 </body></html>
