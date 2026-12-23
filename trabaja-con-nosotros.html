@@ -89,6 +89,7 @@
 .opciones{display:flex;gap:8px;flex-wrap:wrap}
 .opciones label{margin:0;font-weight:600;display:flex;align-items:center;gap:6px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:999px;padding:8px 12px;cursor:pointer}
 .opciones label input{width:auto;padding:0}
+.opciones.falta{border:2px solid #E30613;background:#FFF0F0;border-radius:12px;padding:6px}
 .check-final{font-size:12px;color:#666;display:flex;gap:8px;align-items:flex-start;margin-top:14px;line-height:1.4}
 .check-final input{width:18px;height:18px;margin-top:2px}
 .btns-form{display:flex;gap:8px;margin-top:16px}
@@ -201,51 +202,52 @@
 <div class="fila"><div><label>¿Cuál?</label><input id="f-otra-cual" placeholder="¿Cuál?"></div><div><label>¿Desde cuándo?</label><input id="f-desde" placeholder="¿Desde cuándo?"></div></div>
 <label>Horario</label><input id="f-horario-exp" placeholder="Horario">
 <label>Experiencia en repartos</label><textarea id="f-exp-repartos" placeholder="Experiencia en repartos"></textarea>
-<label>¿Conoce Dolores Hidalgo?</label>
-<div class="opciones"><label><input type="radio" name="conoce" value="Sí" checked> Sí</label><label><input type="radio" name="conoce" value="No"> No</label></div>
+<label>¿Conoce Dolores Hidalgo? <span class="req">*</span></label>
+<div class="opciones" id="op-conoce"><label><input type="radio" name="conoce" value="Sí" checked> Sí</label><label><input type="radio" name="conoce" value="No"> No</label></div>
+<div class="msg-falta" id="msg-conoce">⚠️ Te falta responder si conoces Dolores Hidalgo</div>
 <label>Especifique / Colonias que conoce mejor</label><textarea id="f-colonias" placeholder="Colonias que conoce mejor"></textarea>
 </div>
 
 <div class="paso-form" id="paso-3">
 <h4>Moto y Disponibilidad</h4>
-<label>¿Moto propia?</label>
-<div class="opciones"><label><input type="radio" name="moto" value="Sí" checked> Sí</label><label><input type="radio" name="moto" value="No"> No</label></div>
+<label>¿Moto propia? <span class="req">*</span></label>
+<div class="opciones" id="op-moto"><label><input type="radio" name="moto" value="Sí" checked> Sí</label><label><input type="radio" name="moto" value="No"> No</label></div>
+<div class="msg-falta" id="msg-moto">⚠️ Te falta responder si tienes moto propia</div>
 <div class="fila3"><div><label>Marca</label><input id="f-marca" placeholder="Marca"></div><div><label>Modelo</label><input id="f-modelo" placeholder="Modelo"></div><div><label>Año</label><input id="f-anio" placeholder="Año"></div></div>
 <div class="fila"><div><label>Placas</label><input id="f-placas" placeholder="Placas"></div><div><label>Tarjeta de circulación</label><select id="f-tarjeta"><option>Sí</option><option>No</option></select></div></div>
 <label>Estado de la moto</label>
 <select id="f-estado-moto"><option>Buena</option><option>Regular</option><option>Requiere mantenimiento</option></select>
 <div class="fila"><div><label>¿Tiene casco?</label><select id="f-casco"><option>Sí</option><option>No</option></select></div><div><label>¿Celular con datos?</label><select id="f-datos"><option>Sí</option><option>No</option></select></div></div>
-<label>Horario disponible</label><input id="f-horario-disp" placeholder="Horario disponible">
+<label>Horario disponible <span class="req">*</span></label><input id="f-horario-disp" placeholder="Horario disponible"><div class="msg-falta" id="msg-f-horario-disp">⚠️ Te falta tu horario disponible</div>
 <label>¿Fines de semana y festivos?</label>
 <div class="opciones"><label><input type="radio" name="fines" value="Sí" checked> Sí</label><label><input type="radio" name="fines" value="No"> No</label></div>
 <label>Horario fines de semana</label><input id="f-horario-fines" placeholder="Horario">
-<label>¿Trabajo por comisión?</label>
-<div class="opciones"><label><input type="radio" name="comision" value="Sí" checked> Sí</label><label><input type="radio" name="comision" value="No"> No</label></div>
+<label>¿Trabajo por comisión? <span class="req">*</span></label>
+<div class="opciones" id="op-comision"><label><input type="radio" name="comision" value="Sí" checked> Sí</label><label><input type="radio" name="comision" value="No"> No</label></div>
+<div class="msg-falta" id="msg-comision">⚠️ Te falta responder si aceptas trabajo por comisión</div>
 <label>Comentarios</label><textarea id="f-comentarios" placeholder="Comentarios"></textarea>
 <h4 style="margin-top:16px">Preguntas de Entrevista</h4>
-<label>1. ¿Por qué quieres trabajar aquí?</label><textarea id="f-p1"></textarea>
-<label>2. ¿Qué harías si un cliente dice que no recibió su pedido?</label><textarea id="f-p2"></textarea>
-<label>3. ¿Qué harías si se poncha la moto en un reparto urgente?</label><textarea id="f-p3"></textarea>
-<label>4. ¿Qué harías si un cliente quiere pagar menos?</label><textarea id="f-p4"></textarea>
-<label>5. ¿Cómo manejas el dinero de los cobros?</label><textarea id="f-p5"></textarea>
-<label>6. ¿Has tenido accidentes en moto? Descríbelos brevemente.</label><textarea id="f-p6"></textarea>
-<label>7. ¿Has tenido problemas con la policía o con clientes? Descríbelos brevemente.</label><textarea id="f-p7"></textarea>
-<label>Firma del entrevistado - escribe tu nombre completo como firma</label><input id="f-firma" placeholder="Firma del entrevistado">
-<label>Fecha</label><input id="f-fecha" type="date">
+<label>1. ¿Por qué quieres trabajar aquí? <span class="req">*</span></label><textarea id="f-p1"></textarea><div class="msg-falta" id="msg-f-p1">⚠️ Te falta responder esta pregunta</div>
+<label>2. ¿Qué harías si un cliente dice que no recibió su pedido? <span class="req">*</span></label><textarea id="f-p2"></textarea><div class="msg-falta" id="msg-f-p2">⚠️ Te falta responder esta pregunta</div>
+<label>3. ¿Qué harías si se poncha la moto en un reparto urgente? <span class="req">*</span></label><textarea id="f-p3"></textarea><div class="msg-falta" id="msg-f-p3">⚠️ Te falta responder esta pregunta</div>
+<label>4. ¿Qué harías si un cliente quiere pagar menos? <span class="req">*</span></label><textarea id="f-p4"></textarea><div class="msg-falta" id="msg-f-p4">⚠️ Te falta responder esta pregunta</div>
+<label>5. ¿Cómo manejas el dinero de los cobros? <span class="req">*</span></label><textarea id="f-p5"></textarea><div class="msg-falta" id="msg-f-p5">⚠️ Te falta responder esta pregunta</div>
+<label>6. ¿Has tenido accidentes en moto? Descríbelos brevemente. <span class="req">*</span></label><textarea id="f-p6"></textarea><div class="msg-falta" id="msg-f-p6">⚠️ Te falta responder esta pregunta</div>
+<label>7. ¿Has tenido problemas con la policía o con clientes? Descríbelos brevemente. <span class="req">*</span></label><textarea id="f-p7"></textarea><div class="msg-falta" id="msg-f-p7">⚠️ Te falta responder esta pregunta</div>
 <label class="check-final"><input type="checkbox" id="f-declaro" checked> Declaro que la información proporcionada es verdadera.</label>
 </div>
 
 <div class="btns-form">
 <button class="btn-atras" id="btn-atras" onclick="cambiarPaso(-1)" style="display:none">← Atrás</button>
 <button class="btn-siguiente" id="btn-siguiente" onclick="cambiarPaso(1)">Siguiente →</button>
-<button class="btn-siguiente" id="btn-enviar" onclick="enviarPostulacion()" style="display:none">Enviar mi aplicación</button>
+<button class="btn-siguiente" id="btn-enviar" onclick="enviarPostulacion()" style="display:none">Enviar entrevista</button>
 </div>
 <button class="btn-cerrar-form" onclick="cerrarAplicar()">Cancelar</button>
 </div>
 </div>
 
 <div id="modal-aplicar-ok" class="modal-fondo">
-<div class="modal-ok"><div class="check">✓</div><h4>¡Aplicación enviada!</h4><p>Gracias por aplicar a Kigo Xpress.<br>Ya recibimos tu información y te contactamos por WhatsApp.</p><button onclick="cerrarAplicarOk()">Perfecto</button></div>
+<div class="modal-ok"><div class="check">✓</div><h4>¡Entrevista enviada!</h4><p>Gracias por aplicar a Kigo Xpress.<br>Ya recibimos tu información y te contactamos por WhatsApp.</p><button onclick="cerrarAplicarOk()">Perfecto</button></div>
 </div>
 
 <script>
@@ -297,56 +299,70 @@ function mostrarPaso(){
   document.getElementById('btn-enviar').style.display = pasoActual===3 ? 'block' : 'none';
   document.querySelector('.modal-form').scrollTop = 0;
 }
-// VALIDAR SOLO LO QUE TIENE ASTERISCO *
-let camposObligatorios = [
-  {id:'f-nombre', nombre:'Nombre completo'},
-  {id:'f-nacimiento', nombre:'Fecha de nacimiento'},
-  {id:'f-edad', nombre:'Edad'},
-  {id:'f-rfc', nombre:'RFC'},
-  {id:'f-direccion', nombre:'Dirección'},
-  {id:'f-colonia', nombre:'Colonia'},
-  {id:'f-ciudad', nombre:'Ciudad'},
-  {id:'f-municipio', nombre:'Municipio'},
-  {id:'f-celular', nombre:'Celular / WhatsApp'}
+// VALIDAR PASO 1
+let camposPaso1 = [
+  {id:'f-nombre'},{id:'f-nacimiento'},{id:'f-edad'},{id:'f-rfc'},{id:'f-direccion'},{id:'f-colonia'},{id:'f-ciudad'},{id:'f-municipio'},{id:'f-celular'}
 ];
-function validarObligatorios(){
-  let primerFalta = null;
-  camposObligatorios.forEach(c=>{
-    let el = document.getElementById(c.id);
-    let msg = document.getElementById('msg-'+c.id);
-    if(el && !el.value.trim()){
-      el.classList.add('falta');
-      if(msg) msg.classList.add('show');
-      if(!primerFalta) primerFalta = el;
-    } else {
-      if(el) el.classList.remove('falta');
-      if(msg) msg.classList.remove('show');
-    }
-  });
-  if(primerFalta){
-    primerFalta.scrollIntoView({behavior:'smooth', block:'center'});
-    primerFalta.focus();
-    return false;
+function marcarFalta(id, falta){
+  let el=document.getElementById(id); let msg=document.getElementById('msg-'+id);
+  if(el) el.classList.toggle('falta', falta);
+  if(msg) msg.classList.toggle('show', falta);
+  if(falta && el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.focus(); }
+  return !falta;
+}
+function validarPaso1(){
+  for(let c of camposPaso1){
+    let el=document.getElementById(c.id);
+    if(el && !el.value.trim()){ marcarFalta(c.id, true); return false; }
+    else marcarFalta(c.id, false);
   }
   return true;
 }
-// Cuando ya lo llena, se quita lo rojito solito
-camposObligatorios.forEach(c=>{
-  let el = document.getElementById(c.id);
-  if(el) el.addEventListener('input', function(){
-    if(el.value.trim()){ el.classList.remove('falta'); let m=document.getElementById('msg-'+c.id); if(m) m.classList.remove('show'); }
-  });
+// VALIDAR PASO 2 - SOLO CONOCES DOLORES HIDALGO
+function validarPaso2(){
+  let v = document.querySelector('input[name="conoce"]:checked');
+  let box = document.getElementById('op-conoce'); let msg=document.getElementById('msg-conoce');
+  if(!v){ if(box) box.classList.add('falta'); if(msg) msg.classList.add('show'); if(box) box.scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+  if(box) box.classList.remove('falta'); if(msg) msg.classList.remove('show');
+  return true;
+}
+// VALIDAR PASO 3
+function validarPaso3(){
+  let checks = [
+    {tipo:'radio', name:'moto', box:'op-moto', msg:'msg-moto'},
+    {tipo:'input', id:'f-horario-disp'},
+    {tipo:'radio', name:'comision', box:'op-comision', msg:'msg-comision'},
+    {tipo:'input', id:'f-p1'},{tipo:'input', id:'f-p2'},{tipo:'input', id:'f-p3'},{tipo:'input', id:'f-p4'},{tipo:'input', id:'f-p5'},{tipo:'input', id:'f-p6'},{tipo:'input', id:'f-p7'}
+  ];
+  for(let c of checks){
+    if(c.tipo==='radio'){
+      let v=document.querySelector('input[name="'+c.name+'"]:checked');
+      let box=document.getElementById(c.box); let msg=document.getElementById(c.msg);
+      if(!v){ if(box) box.classList.add('falta'); if(msg) msg.classList.add('show'); if(box) box.scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+      if(box) box.classList.remove('falta'); if(msg) msg.classList.remove('show');
+    } else {
+      let el=document.getElementById(c.id);
+      if(el && !el.value.trim()){ marcarFalta(c.id, true); return false; }
+      else marcarFalta(c.id, false);
+    }
+  }
+  return true;
+}
+[...camposPaso1, {id:'f-horario-disp'}, {id:'f-p1'}, {id:'f-p2'}, {id:'f-p3'}, {id:'f-p4'}, {id:'f-p5'}, {id:'f-p6'}, {id:'f-p7'}].forEach(c=>{
+  let el=document.getElementById(c.id);
+  if(el) el.addEventListener('input', function(){ if(el.value.trim()) marcarFalta(c.id, false); });
 });
 function cambiarPaso(dir){
-  if(dir===1 && pasoActual===1){
-    if(!validarObligatorios()) return;
-  }
+  if(dir===1 && pasoActual===1 && !validarPaso1()) return;
+  if(dir===1 && pasoActual===2 && !validarPaso2()) return;
   pasoActual = Math.min(3, Math.max(1, pasoActual+dir)); mostrarPaso();
 }
 function val(id){ return document.getElementById(id) ? document.getElementById(id).value : ''; }
 function radio(name){ let e=document.querySelector('input[name="'+name+'"]:checked'); return e ? e.value : ''; }
 function enviarPostulacion(){
-  if(!validarObligatorios()){ pasoActual=1; mostrarPaso(); return; }
+  if(!validarPaso1()){ pasoActual=1; mostrarPaso(); return; }
+  if(!validarPaso2()){ pasoActual=2; mostrarPaso(); return; }
+  if(!validarPaso3()){ pasoActual=3; mostrarPaso(); return; }
   let datos = {
     vacante: vacanteActual, fecha: new Date().toISOString(),
     nombre: val('f-nombre'), nacimiento: val('f-nacimiento'), edad: val('f-edad'), curp: val('f-curp'), rfc: val('f-rfc'),
@@ -364,8 +380,7 @@ function enviarPostulacion(){
     tarjeta: val('f-tarjeta'), estadoMoto: val('f-estado-moto'), casco: val('f-casco'), datosCelular: val('f-datos'),
     horarioDisponible: val('f-horario-disp'), finesSemana: radio('fines'), horarioFines: val('f-horario-fines'),
     comision: radio('comision'), comentarios: val('f-comentarios'),
-    p1: val('f-p1'), p2: val('f-p2'), p3: val('f-p3'), p4: val('f-p4'), p5: val('f-p5'), p6: val('f-p6'), p7: val('f-p7'),
-    firma: val('f-firma'), fechaFirma: val('f-fecha')
+    p1: val('f-p1'), p2: val('f-p2'), p3: val('f-p3'), p4: val('f-p4'), p5: val('f-p5'), p6: val('f-p6'), p7: val('f-p7')
   };
   db.ref('postulaciones').push(datos).then(()=>{
     cerrarAplicar();
