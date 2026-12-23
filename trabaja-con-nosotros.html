@@ -108,14 +108,14 @@
 <button class="btn-menu" onclick="abrirMenu()"><span></span><span></span><span></span></button>
 <div class="header-left"><img src="logo-principal.png" alt="Kigo Xpress"></div>
 <nav class="nav-pc">
-<a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="servicio.html">Servicio</a><a href="trabaja-con-nosotros.html" class="activo">Trabaja con Nosotros</a><a href="contacto.html">Contacto</a>
+<a href="index.html" onclick="contar('clic_inicio')">Inicio</a><a href="nosotros.html" onclick="contar('clic_nosotros')">Nosotros</a><a href="servicio.html" onclick="contar('clic_servicio')">Servicio</a><a href="trabaja-con-nosotros.html" class="activo" onclick="contar('clic_trabaja')">Trabaja con Nosotros</a><a href="contacto.html" onclick="contar('clic_contacto')">Contacto</a>
 </nav>
 </div>
 <div id="overlay" class="overlay" onclick="cerrarMenu()"></div>
 <div id="drawer" class="drawer">
 <div class="drawer-top"><img src="logo-principal.png" alt="Kigo"><button class="btn-cerrar" onclick="cerrarMenu()">X</button></div>
 <nav class="drawer-nav">
-<a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="servicio.html">Servicio</a><a href="trabaja-con-nosotros.html" class="activo">Trabaja con Nosotros</a><a href="contacto.html">Contacto</a>
+<a href="index.html" onclick="contar('clic_inicio')">Inicio</a><a href="nosotros.html" onclick="contar('clic_nosotros')">Nosotros</a><a href="servicio.html" onclick="contar('clic_servicio')">Servicio</a><a href="trabaja-con-nosotros.html" class="activo" onclick="contar('clic_trabaja')">Trabaja con Nosotros</a><a href="contacto.html" onclick="contar('clic_contacto')">Contacto</a>
 </nav>
 <div class="drawer-foot">Kigo Xpress - Dolores Hidalgo</div>
 </div>
@@ -124,7 +124,7 @@
 <h1 id="t-titulo">ÚNETE A NUESTRO<br><em>EQUIPO</em></h1>
 <h2 id="t-subtitulo">KIGO XPRESS</h2>
 <p id="t-hero"><b>Buscamos personas con actitud, compromiso y ganas de crecer.</b> Aquí no solo repartes pedidos, formas parte de una empresa de Dolores Hidalgo que te respalda.</p>
-<div class="hero-btns"><button class="btn-red" onclick="document.getElementById('trabajo').scrollIntoView({behavior:'smooth'})" id="t-boton">Ver vacantes</button></div>
+<div class="hero-btns"><button class="btn-red" onclick="contar('clic_ver_vacantes');document.getElementById('trabajo').scrollIntoView({behavior:'smooth'})" id="t-boton">Ver vacantes</button></div>
 </div>
 <div class="hero-img"><img src="logo-buscados-01.png" alt="Repartidor Kigo Xpress"></div>
 </div>
@@ -254,6 +254,11 @@
 const firebaseConfig = { apiKey: "AIzaSyAsRa2QW9-l3vuh_mWa0ZhJh6ZSPNRRIkM", authDomain: "registro-ventas-kigo.firebaseapp.com", databaseURL: "https://registro-ventas-kigo-default-rtdb.firebaseio.com", projectId: "registro-ventas-kigo", storageBucket: "registro-ventas-kigo.firebasestorage.app", messagingSenderId: "494693818399", appId: "1:494693818399:web:34312307ec5cd52190752a" };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
+// CONTEO ESTADISTICAS - TRABAJA CON NOSOTROS
+function contar(clave){
+  try{ db.ref('estadisticas/trabaja/'+clave).transaction(function(v){ return (v||0)+1; }); }catch(e){}
+}
+contar('ingresos');
 function abrirMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function cerrarMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
 db.ref('paginaWeb/trabaja').on('value', function(s){
@@ -282,6 +287,7 @@ function pintarVacantes(vacantes){
 let pasoActual = 1;
 let vacanteActual = '';
 function abrirAplicar(puesto){
+  contar('clic_aplicar');
   vacanteActual = puesto || 'Repartidor en Moto';
   document.getElementById('vacante-nombre').innerText = vacanteActual;
   pasoActual = 1; mostrarPaso();
@@ -299,7 +305,6 @@ function mostrarPaso(){
   document.getElementById('btn-enviar').style.display = pasoActual===3 ? 'block' : 'none';
   document.querySelector('.modal-form').scrollTop = 0;
 }
-// VALIDAR PASO 1
 let camposPaso1 = [
   {id:'f-nombre'},{id:'f-nacimiento'},{id:'f-edad'},{id:'f-rfc'},{id:'f-direccion'},{id:'f-colonia'},{id:'f-ciudad'},{id:'f-municipio'},{id:'f-celular'}
 ];
@@ -318,7 +323,6 @@ function validarPaso1(){
   }
   return true;
 }
-// VALIDAR PASO 2 - SOLO CONOCES DOLORES HIDALGO
 function validarPaso2(){
   let v = document.querySelector('input[name="conoce"]:checked');
   let box = document.getElementById('op-conoce'); let msg=document.getElementById('msg-conoce');
@@ -326,7 +330,6 @@ function validarPaso2(){
   if(box) box.classList.remove('falta'); if(msg) msg.classList.remove('show');
   return true;
 }
-// VALIDAR PASO 3
 function validarPaso3(){
   let checks = [
     {tipo:'radio', name:'moto', box:'op-moto', msg:'msg-moto'},
@@ -387,5 +390,6 @@ function enviarPostulacion(){
     document.getElementById('modal-aplicar-ok').classList.add('show');
   });
 }
+// Si en tu página principal hay un botón de Iniciar sesión, agrégale onclick="contar('clic_iniciar_sesion')"
 </script>
 </body></html>
