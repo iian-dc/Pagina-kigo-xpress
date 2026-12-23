@@ -67,7 +67,6 @@
 .footer-red .socials a{width:38px;height:38px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
 .footer-red .socials span{width:1px;height:28px;background:#fff;display:block}
 .legal{text-align:center;padding:14px;font-size:11px;color:#666}
-/* FORMULARIO EN EL CENTRO */
 .modal-fondo{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:999;padding:12px}
 .modal-fondo.show{display:flex}
 .modal-form{background:#fff;color:#111;border-radius:20px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -78,9 +77,13 @@
 .paso.activo{background:#E30613;color:#fff}
 .paso-form{display:none}.paso-form.activo{display:block}
 .modal-form label{font-size:12px;font-weight:700;display:block;margin:11px 0 4px}
+.modal-form label .req{color:#E30613}
 .modal-form input,.modal-form textarea,.modal-form select{width:100%;border:1.3px solid #e0e0e0;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;font-family:inherit}
 .modal-form textarea{min-height:60px;resize:vertical}
 .modal-form input:focus,.modal-form textarea:focus,.modal-form select:focus{border-color:#E30613}
+.modal-form input.falta,.modal-form textarea.falta,.modal-form select.falta{border:2px solid #E30613;background:#FFF0F0;box-shadow:0 0 0 3px rgba(227,6,19,.15)}
+.msg-falta{font-size:12px;color:#E30613;font-weight:700;margin-top:4px;display:none}
+.msg-falta.show{display:block}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .opciones{display:flex;gap:8px;flex-wrap:wrap}
@@ -153,22 +156,20 @@
 <div class="legal">Kigo Xpress • Dolores Hidalgo, Gto.</div>
 </div>
 
-<!-- FORMULARIO APLICAR - CENTRO DE LA PANTALLA -->
 <div id="modal-aplicar" class="modal-fondo">
-<div class="modal-form">
-<h4>Proceso de Entrevista<br><span>Repartidor Moto Mandados - Dolores Hidalgo</span></h4>
-<p class="sub">Vacante: <b id="vacante-nombre">Repartidor en Moto</b><br>Llena los 3 pasos, tal cual como tu hoja de entrevista.</p>
+<div class="modal-form" id="caja-form">
+<h4>Proceso de Postulación<br><span>Repartidor Moto Mandados - Dolores Hidalgo</span></h4>
+<p class="sub">Vacante: <b id="vacante-nombre">Repartidor en Moto</b><br>Llena los 3 pasos. Los campos con <b style="color:#E30613">*</b> son obligatorios.</p>
 <div class="pasos"><div class="paso activo" id="paso-ind-1">1. Datos personales</div><div class="paso" id="paso-ind-2">2. Experiencia</div><div class="paso" id="paso-ind-3">3. Moto y entrevista</div></div>
 
-<!-- PASO 1 -->
 <div class="paso-form activo" id="paso-1">
 <h4>1. Datos Personales</h4>
-<label>Nombre completo *</label><input id="f-nombre" placeholder="Nombre completo">
-<div class="fila"><div><label>Fecha de nacimiento</label><input id="f-nacimiento" type="date"></div><div><label>Edad</label><input id="f-edad" type="number" placeholder="Edad"></div></div>
-<div class="fila"><div><label>CURP</label><input id="f-curp" placeholder="CURP"></div><div><label>RFC</label><input id="f-rfc" placeholder="RFC"></div></div>
-<label>Dirección / Domicilio</label><input id="f-direccion" placeholder="Calle, número, colonia">
-<div class="fila3"><div><label>Colonia</label><input id="f-colonia" placeholder="Colonia"></div><div><label>Ciudad</label><input id="f-ciudad" placeholder="Dolores Hidalgo"></div><div><label>Municipio</label><input id="f-municipio" placeholder="Municipio"></div></div>
-<div class="fila"><div><label>Celular / WhatsApp *</label><input id="f-celular" placeholder="Celular / WhatsApp"></div><div><label>Identificación oficial</label><select id="f-identificacion"><option>INE</option><option>Pasaporte</option><option>Otra</option></select></div></div>
+<label>Nombre completo <span class="req">*</span></label><input id="f-nombre" placeholder="Nombre completo"><div class="msg-falta" id="msg-f-nombre">⚠️ Te falta tu nombre completo</div>
+<div class="fila"><div><label>Fecha de nacimiento <span class="req">*</span></label><input id="f-nacimiento" type="date"><div class="msg-falta" id="msg-f-nacimiento">⚠️ Te falta tu fecha de nacimiento</div></div><div><label>Edad <span class="req">*</span></label><input id="f-edad" type="number" placeholder="Edad"><div class="msg-falta" id="msg-f-edad">⚠️ Te falta tu edad</div></div></div>
+<div class="fila"><div><label>CURP</label><input id="f-curp" placeholder="CURP"></div><div><label>RFC <span class="req">*</span></label><input id="f-rfc" placeholder="RFC"><div class="msg-falta" id="msg-f-rfc">⚠️ Te falta tu RFC</div></div></div>
+<label>Dirección / Domicilio <span class="req">*</span></label><input id="f-direccion" placeholder="Calle, número, colonia"><div class="msg-falta" id="msg-f-direccion">⚠️ Te falta tu dirección</div>
+<div class="fila3"><div><label>Colonia <span class="req">*</span></label><input id="f-colonia" placeholder="Colonia"><div class="msg-falta" id="msg-f-colonia">⚠️ Te falta tu colonia</div></div><div><label>Ciudad <span class="req">*</span></label><input id="f-ciudad" placeholder="Dolores Hidalgo"><div class="msg-falta" id="msg-f-ciudad">⚠️ Te falta tu ciudad</div></div><div><label>Municipio <span class="req">*</span></label><input id="f-municipio" placeholder="Municipio"><div class="msg-falta" id="msg-f-municipio">⚠️ Te falta tu municipio</div></div></div>
+<div class="fila"><div><label>Celular / WhatsApp <span class="req">*</span></label><input id="f-celular" placeholder="Celular / WhatsApp"><div class="msg-falta" id="msg-f-celular">⚠️ Te falta tu celular / WhatsApp</div></div><div><label>Identificación oficial</label><select id="f-identificacion"><option>INE</option><option>Pasaporte</option><option>Otra</option></select></div></div>
 <label>Licencia vigente</label>
 <div class="opciones"><label><input type="radio" name="licencia" value="Sí" checked> Sí</label><label><input type="radio" name="licencia" value="No"> No</label></div>
 <label>Tipo de licencia</label><input id="f-tipo-licencia" placeholder="Tipo de licencia">
@@ -186,7 +187,6 @@
 <label>Domicilio</label><input id="f-ref2-dom" placeholder="Domicilio">
 </div>
 
-<!-- PASO 2 -->
 <div class="paso-form" id="paso-2">
 <h4>1. Experiencia Laboral</h4>
 <label>Último trabajo / empresa</label><input id="f-ultimo" placeholder="Último trabajo / empresa">
@@ -206,7 +206,6 @@
 <label>Especifique / Colonias que conoce mejor</label><textarea id="f-colonias" placeholder="Colonias que conoce mejor"></textarea>
 </div>
 
-<!-- PASO 3 -->
 <div class="paso-form" id="paso-3">
 <h4>Moto y Disponibilidad</h4>
 <label>¿Moto propia?</label>
@@ -278,7 +277,6 @@ function pintarVacantes(vacantes){
   });
   document.getElementById('lista-vacantes').innerHTML=html || '<p style="color:#aaa;font-size:13px;text-align:center;padding:20px">No hay vacantes disponibles por ahora.</p>';
 }
-// FORMULARIO APLICAR
 let pasoActual = 1;
 let vacanteActual = '';
 function abrirAplicar(puesto){
@@ -299,15 +297,56 @@ function mostrarPaso(){
   document.getElementById('btn-enviar').style.display = pasoActual===3 ? 'block' : 'none';
   document.querySelector('.modal-form').scrollTop = 0;
 }
+// VALIDAR SOLO LO QUE TIENE ASTERISCO *
+let camposObligatorios = [
+  {id:'f-nombre', nombre:'Nombre completo'},
+  {id:'f-nacimiento', nombre:'Fecha de nacimiento'},
+  {id:'f-edad', nombre:'Edad'},
+  {id:'f-rfc', nombre:'RFC'},
+  {id:'f-direccion', nombre:'Dirección'},
+  {id:'f-colonia', nombre:'Colonia'},
+  {id:'f-ciudad', nombre:'Ciudad'},
+  {id:'f-municipio', nombre:'Municipio'},
+  {id:'f-celular', nombre:'Celular / WhatsApp'}
+];
+function validarObligatorios(){
+  let primerFalta = null;
+  camposObligatorios.forEach(c=>{
+    let el = document.getElementById(c.id);
+    let msg = document.getElementById('msg-'+c.id);
+    if(el && !el.value.trim()){
+      el.classList.add('falta');
+      if(msg) msg.classList.add('show');
+      if(!primerFalta) primerFalta = el;
+    } else {
+      if(el) el.classList.remove('falta');
+      if(msg) msg.classList.remove('show');
+    }
+  });
+  if(primerFalta){
+    primerFalta.scrollIntoView({behavior:'smooth', block:'center'});
+    primerFalta.focus();
+    return false;
+  }
+  return true;
+}
+// Cuando ya lo llena, se quita lo rojito solito
+camposObligatorios.forEach(c=>{
+  let el = document.getElementById(c.id);
+  if(el) el.addEventListener('input', function(){
+    if(el.value.trim()){ el.classList.remove('falta'); let m=document.getElementById('msg-'+c.id); if(m) m.classList.remove('show'); }
+  });
+});
 function cambiarPaso(dir){
-  if(dir===1 && pasoActual===1 && !document.getElementById('f-nombre').value.trim()){ alert('Por favor pon tu nombre completo para seguir.'); return; }
-  if(dir===1 && pasoActual===1 && !document.getElementById('f-celular').value.trim()){ alert('Por favor pon tu celular / WhatsApp para seguir.'); return; }
+  if(dir===1 && pasoActual===1){
+    if(!validarObligatorios()) return;
+  }
   pasoActual = Math.min(3, Math.max(1, pasoActual+dir)); mostrarPaso();
 }
 function val(id){ return document.getElementById(id) ? document.getElementById(id).value : ''; }
 function radio(name){ let e=document.querySelector('input[name="'+name+'"]:checked'); return e ? e.value : ''; }
 function enviarPostulacion(){
-  if(!val('f-nombre').trim() || !val('f-celular').trim()){ alert('Por favor pon tu nombre y tu celular.'); pasoActual=1; mostrarPaso(); return; }
+  if(!validarObligatorios()){ pasoActual=1; mostrarPaso(); return; }
   let datos = {
     vacante: vacanteActual, fecha: new Date().toISOString(),
     nombre: val('f-nombre'), nacimiento: val('f-nacimiento'), edad: val('f-edad'), curp: val('f-curp'), rfc: val('f-rfc'),
