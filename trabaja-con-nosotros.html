@@ -273,14 +273,15 @@ db.ref('paginaWeb/trabaja').on('value', function(s){
   if(d.slogan) document.getElementById('t-slogan').innerText=d.slogan;
   if(d.fb) document.getElementById('link-fb').href=d.fb;
   if(d.wa) document.getElementById('link-wa').href='https://wa.me/'+d.wa;
-  if(d.vacantes) pintarVacantes(d.vacantes);
+  pintarVacantes(d.vacantes ? (Array.isArray(d.vacantes) ? d.vacantes : Object.values(d.vacantes)) : []);
 });
 function pintarVacantes(vacantes){
   let html='';
   vacantes.forEach((v,i)=>{
+    if(!v) return;
     let disp=v.estado==='disponible';
     let img = v.imagen || 'logo-buscados-01.png';
-    html+='<div class="vacante '+(disp?'':'vacante-ocupada')+'"><div class="vacante-img"><span class="'+(disp?'tag-verde':'tag-gris')+'">'+(disp?'VACANTE DISPONIBLE':'VACANTE OCUPADA')+'</span><img src="'+img+'"></div><div class="vacante-info"><div class="vacante-fecha">Publicado: '+v.fecha+'</div><h4>'+v.puesto+'</h4><p>'+v.desc+'</p><ul><li>✔ '+v.req+'</li><li>🕒 '+v.horario+'</li><li>✔ '+(v.exp||'Experiencia no necesaria, te capacitamos')+'</li></ul><div class="pago"><b>Salario semanal: '+v.salario+'</b><br>+ propinas + auxilio de transporte</div><div class="btns-trabajo">'+(disp?'<button class="btn-trabajo-rojo" onclick="abrirAplicar(\''+v.puesto.replace(/'/g,'')+'\')">APLICAR</button>':'<button class="btn-trabajo-gris" disabled>VACANTE OCUPADA</button>')+'</div></div></div>';
+    html+='<div class="vacante '+(disp?'':'vacante-ocupada')+'"><div class="vacante-img"><span class="'+(disp?'tag-verde':'tag-gris')+'">'+(disp?'VACANTE DISPONIBLE':'VACANTE OCUPADA')+'</span><img src="'+img+'"></div><div class="vacante-info"><div class="vacante-fecha">Publicado: '+v.fecha+'</div><h4>'+v.puesto+'</h4><p>'+v.desc+'</p><ul><li>✔ '+v.req+'</li><li>🕒 '+v.horario+'</li>'+(v.dias?'<li>📅 Días de trabajo: '+v.dias+'</li>':'')+(v.descanso?'<li>😴 Día de descanso: '+v.descanso+'</li>':'')+'<li>✔ '+(v.exp||'Experiencia no necesaria, te capacitamos')+'</li></ul><div class="pago"><b>Salario semanal: '+v.salario+'</b><br>+ propinas + auxilio de transporte</div><div class="btns-trabajo">'+(disp?'<button class="btn-trabajo-rojo" onclick="abrirAplicar(\''+v.puesto.replace(/'/g,'')+'\')">APLICAR</button>':'<button class="btn-trabajo-gris" disabled>VACANTE OCUPADA</button>')+'</div></div></div>';
   });
   document.getElementById('lista-vacantes').innerHTML=html || '<p style="color:#aaa;font-size:13px;text-align:center;padding:20px">No hay vacantes disponibles por ahora.</p>';
 }
